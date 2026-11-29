@@ -8,7 +8,6 @@ captions:
   - Auf dem Weg zum Tauchplatz
   - Aktueller Stand im Logbuch
   - Bootsfoto
-  - Kokosnuss Nr. 10
   - Feiern auf Gili
   - Frühstück im Hostel
   - Radfahren auf der Insel
@@ -17,7 +16,7 @@ captions:
   - Babets Bein nach dem Sturz, aktueller Stand
   - Roter Mond
 sourceLang: en
-sourceHash: 0441d13c61377023
+sourceHash: 1e6f1091fce7b651
 translatedBy: editorial translation
 ---
 

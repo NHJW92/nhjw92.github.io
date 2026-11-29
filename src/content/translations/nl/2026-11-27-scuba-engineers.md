@@ -8,7 +8,6 @@ captions:
   - Op weg naar de duikstek
   - Huidige stand van het duiklogboek
   - Bootfoto
-  - Kokosnoot nr. 10
   - Stappen op Gili
   - Ontbijt in het hostel
   - Fietsen op het eiland
@@ -17,7 +16,7 @@ captions:
   - De huidige staat van Babets been na de val
   - Rode maan
 sourceLang: en
-sourceHash: 0441d13c61377023
+sourceHash: 1e6f1091fce7b651
 translatedBy: editorial translation
 ---
 
