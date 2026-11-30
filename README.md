@@ -210,3 +210,34 @@ npx wrangler deploy
   on one of the prepared counters with *Show on the site*.
 - The statistics page works out the island from each story's or stop's coordinates. Fill in *Island or region*
   to override it. Time per place is counted from each story's date, so use the day you arrived.
+
+## Printed newspaper (one A3 edition per month)
+
+Every month of travel becomes a Dutch tabloid newspaper for the grandparents: the month's
+stories (the Dutch version of each), photos, a front page with the route and numbers, a
+woordzoeker, a kruiswoordpuzzel and a "foto van de maand" on the back.
+
+**Making an edition (about 15 minutes):**
+
+1. Copy `src/data/print/2026-11.yml` to `src/data/print/<year>-<month>.yml` (for example
+   `2026-12.yml`) and fill it in: the letter on the front page, the front headline, the front
+   and back photos, and the words and clues for the puzzles. All answers should come from that
+   month's stories. Each English post needs its Dutch translation first (`scripts/translate.mjs`).
+2. Push, wait for the deploy, and open `https://nhjw92.github.io/print/<year>-<month>/` in
+   Chrome. (Locally: `npm run dev` and `http://localhost:4321/print/<year>-<month>/`.)
+3. Wait until the bar at the top says **Klaar om te printen**. Then Ctrl+P → Save as PDF, with
+   margins *None*, headers and footers *off* and background graphics *on*.
+4. Send the PDF to a newspaper printer as A3 (tabloid) pages, or print it yourself on A3.
+
+**Good to know:**
+
+- The page lays itself out in the browser: headlines across the page, text in 4 columns,
+  `photosPerStory` photos in each story, and leftover photos on "Fotoalbum" pages. The paper
+  always gets a multiple of 4 pages, because printers fold sheets of 4 pages.
+- Photos are fetched from Cloudflare Images at full size (up to 3840 px), which is sharp
+  enough for A3. The PDF gets large (often 50–150 MB): share it with a OneDrive link.
+- The puzzles are generated from the words in the yml file. The same words always give the
+  same puzzle; change `seed` for a different arrangement. If the woordzoeker can't spell the
+  secret message exactly, the bar at the top says so: add words or change the seed. The
+  answers are printed upside down on the back page.
+- Print pages are `noindex` and left out of the sitemap, but anyone with the link can open them.

@@ -1,0 +1,142 @@
+# Settings for the printed newspaper of one month: open /print/2026-11/ in Chrome.
+# The stories come from that month's posts automatically (the Dutch version of each).
+# Everything here is optional except the puzzles; copy this file for the next month.
+
+edition: 1
+
+# Short letter on the front page. Plain text; an empty line starts a new paragraph.
+intro: |
+  Lieve opa's en oma's,
+
+  Welkom bij de allereerste editie van de Travel Engineers-krant! Elke maand zetten we onze verhalen en mooiste foto's van onze reis door Indonesië op papier, zodat jullie ze lekker rustig in je stoel kunnen lezen.
+
+  Deze maand: de laatste voorbereidingen thuis, de lange vlucht naar Bali, de jungle van Tegallalang, een vulkaan bij zonsopgang en onze allereerste duiken bij Gili Trawangan. Achterin vinden jullie een woordzoeker en een kruiswoordpuzzel over onze reis.
+
+  Veel leesplezier en tot volgende maand!
+
+  Liefs, Babet & Niels
+
+# The big headline on the front page, tabloid style, and the story it points to.
+frontHeadline: Om 2 uur 's nachts de vulkaan op
+frontStory: 2026-11-20-jungle-vibes
+frontTeaser: Na een nacht van vijf uur slaap beklimmen Babet en Niels Mount Batur, op tijd voor de zonsopgang. Een slaperige gids, een broodje banaan op de top en hete stoom uit de krater.
+
+# Big photo on the front page (any photo reference from a post) and its caption.
+# Leave out to use the cover of the month's longest story.
+frontPhoto: cf:3db034a1-a08e-4684-3e32-6bfe8d8f0c00@3840x2880
+frontCaption: De eerste zonnestralen vanaf de top van Mount Batur, na een nachtelijke beklimming.
+
+# Photo for the back page ("Foto van de maand").
+backPhoto: cf:d527a5b0-71b8-4f52-235f-b958c42bf400@3840x2880
+backCaption: Midden in het tropische onweer bij het restaurant in de jungle. We hebben er twee uur moeten wachten.
+
+# Photos per story inside the text (besides the cover). Photos that don't go in a story
+# fill the "Fotoalbum" pages that bring the paper to a multiple of 4 pages.
+photosPerStory: 3
+
+# Leftover letters in the word search spell this message.
+woordzoeker:
+  size: 15
+  message: Liefs van Babet en Niels
+  seed: 1
+  words:
+    - Bali
+    - Canggu
+    - Ubud
+    - Tegallalang
+    - Gili
+    - Batur
+    - Vulkaan
+    - Jungle
+    - Waterval
+    - Rijstveld
+    - Tempel
+    - Warung
+    - Luwak
+    - Koffie
+    - Scooter
+    - Grab
+    - Bintang
+    - Sate
+    - Nasi
+    - Hagedis
+    - Apen
+    - Duiken
+    - Schildpad
+    - Nemo
+    - Haai
+    - Hostel
+    - Strand
+    - Backpack
+    - Zonsopgang
+    - Quad
+    - Modder
+    - Boot
+    - Kokosnoot
+    - Engineers
+    - Travel
+    - Rif
+    - Durian
+    - Onweer
+    - Regen
+    - Gids
+    - Offer
+    - Surfen
+    - Hitte
+    - Massage
+
+kruiswoord:
+  seed: 1
+  clues:
+    - woord: Luwak
+      omschrijving: Diertje waarvan de beroemde 'poep-koffie' komt
+    - woord: Batur
+      omschrijving: Vulkaan die we om 2 uur 's nachts gingen beklimmen
+    - woord: Warung
+      omschrijving: Lokaal eettentje waar we met z'n tweeën voor 3 euro aten
+    - woord: Grab
+      omschrijving: App waarmee je op Bali een taxi of scooter bestelt
+    - woord: Bintang
+      omschrijving: Indonesisch biermerk
+    - woord: Schiphol
+      omschrijving: Hier namen we afscheid van Nederland
+    - woord: Abu Dhabi
+      omschrijving: Hier stapten we over op weg naar Bali
+    - woord: Hagedis
+      omschrijving: Liet zijn staart achter in ons bed
+    - woord: Dadar gulung
+      omschrijving: Groen pannenkoekje dat we bij de kookles maakten
+    - woord: Tanah Lot
+      omschrijving: Tempel op een rots in de zee
+    - woord: Salomons
+      omschrijving: Merk van onze (neppe) wandelschoenen
+    - woord: Schildpad
+      omschrijving: Zagen we er al drie van tijdens onze eerste duik
+    - woord: Quad
+      omschrijving: Hierop kwam Babet van top tot teen onder de modder te zitten
+    - woord: Manta
+      omschrijving: Naam van onze duikschool op Gili T
+    - woord: Ubud
+      omschrijving: Plaats met het beroemde apenbos
+    - woord: Cooper
+      omschrijving: Onze slaperige gids op de vulkaan
+    - woord: Awan
+      omschrijving: Onze Airbnb-gastheer, die ook onze fietsgids was
+    - woord: Rijst
+      omschrijving: Eten de Balinezen bij het ontbijt, de lunch én het avondeten
+    - woord: Grolsch
+      omschrijving: Bier dat Niels in Indonesië moet missen
+    - woord: Scooter
+      omschrijving: Kun je hier huren zonder dat iemand naar je rijbewijs kijkt
+    - woord: Ketting
+      omschrijving: Cadeautje van een lokale vrouw bij de haven
+    - woord: Kokosnoot
+      omschrijving: Hieruit dronken we op het strand
+    - woord: Barracuda
+      omschrijving: Grote roofvis die we onder water tegenkwamen
+    - woord: Henk
+      omschrijving: Was jarig vlak nadat we vertrokken
+    - woord: Durian
+      omschrijving: Stinkvrucht die ook door de koffie ging
+    - woord: Waterval
+      omschrijving: Hier namen we een verfrissende duik in de jungle

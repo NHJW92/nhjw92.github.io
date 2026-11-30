@@ -5,7 +5,8 @@ import { remarkUploads } from './src/lib/remark-uploads.mjs';
 
 export default defineConfig({
   site: SITE.url,
-  integrations: [sitemap()],
+  // The printable newspaper (/print/...) is for printing, not for search engines.
+  integrations: [sitemap({ filter: (page) => !page.includes('/print/') })],
   markdown: {
     // Pages CMS writes images as /uploads/...; rewrite them so Astro optimises them.
     remarkPlugins: [remarkUploads],

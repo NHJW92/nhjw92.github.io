@@ -1,0 +1,534 @@
+---
+// The printed newspaper: one A3 edition per month, in Dutch.
+// Open /print/2026-11/ in Chrome, wait until the bar at the top says it's ready,
+// then Print → Save as PDF. See "Printed newspaper" in the README.
+//
+// The server side collects the month's posts (Dutch version), photos and puzzles.
+// The script at the bottom then lays the stories out over A3 pages in the browser,
+// because only the browser can measure how much text fits in a column.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { parse } from 'yaml';
+import qrcode from 'qrcode-generator';
+import { getPosts, routePoints } from '../../lib/posts';
+import { resolvePhoto, type Photo } from '../../lib/images';
+import { routeKm } from '../../lib/journey';
+import { crossword, hashSeed, letters, wordSearch, type ClueIn } from '../../lib/puzzles';
+import { SITE } from '../../site.config';
+import statsYaml from '../../data/stats.yml?raw';
+
+export async function getStaticPaths() {
+  const posts = (await getPosts('nl')).filter((p) => !p.data.draft);
+  const months = [...new Set(posts.map((p) => p.data.date.toISOString().slice(0, 7)))].sort();
+  return months.map((month, i) => ({ params: { month }, props: { month, edition: i + 1 } }));
+}
+
+interface Props { month: string; edition: number }
+const { month } = Astro.props;
+
+// ── Month settings (src/data/print/<month>.yml) ──
+const configFiles = import.meta.glob('/src/data/print/*.yml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const rawConfig = configFiles[`/src/data/print/${month}.yml`];
+const cfg = (rawConfig ? parse(rawConfig) : {}) ?? {};
+const edition: number = cfg.edition ?? Astro.props.edition;
+const photosPerStory: number = cfg.photosPerStory ?? 3;
+
+const [year, mon] = month.split('-').map(Number);
+const monthStart = new Date(Date.UTC(year, mon - 1, 1));
+const monthEnd = new Date(Date.UTC(year, mon, 1) - 1);
+const monthName = monthStart.toLocaleDateString('nl-NL', { month: 'long', timeZone: 'UTC' });
+const monthLabel = `${monthName} ${year}`;
+const fmt = (d: Date) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// ── Posts of this month, oldest first ──
+const all = (await getPosts('nl')).filter((p) => !p.data.draft);
+const posts = all
+  .filter((p) => p.data.date >= monthStart && p.data.date <= monthEnd)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+
+// ── Photos ──
+type PrintPhoto = { ref: string; src: string; w: number; h: number; caption: string; story?: string };
+const hash = SITE.photos.accountHash;
+async function printSrc(photo: Photo, width: number) {
+  const w = Math.min(photo.width, Math.round(width));
+  if (photo.kind === 'cloud') return `https://imagedelivery.net/${hash}/${photo.id}/w=${w},q=90,f=jpeg,metadata=none`;
+  const img = await getImage({ src: photo.meta, width: w, format: 'jpg', quality: 90 });
+  return img.src;
+}
+async function printPhoto(ref: string | null | undefined, caption: string, width: number, story?: string): Promise<PrintPhoto | undefined> {
+  const photo = resolvePhoto(ref);
+  if (!photo) return undefined;
+  return { ref: ref!.trim(), src: await printSrc(photo, width), w: photo.width, h: photo.height, caption: caption ?? '', story };
+}
+// Target widths in pixels, about 250–300 dpi at the size each photo is printed.
+const PX = { full: 3840, cover: 2600, inline: 1000, album: 1800 };
+
+// All gallery photos of the month, to look up captions of front/back photos.
+const captionOf = new Map<string, string>();
+for (const p of posts) {
+  if (p.data.cover) captionOf.set(p.data.cover.trim(), p.data.coverAlt ?? '');
+  for (const g of p.data.gallery) captionOf.set(g.image.trim(), g.caption ?? '');
+}
+
+const longest = [...posts].sort((a, b) => (b.entry.body?.length ?? 0) - (a.entry.body?.length ?? 0))[0];
+const frontRef: string | undefined = cfg.frontPhoto ?? longest?.data.cover ?? undefined;
+const front = await printPhoto(frontRef, cfg.frontCaption ?? captionOf.get(frontRef?.trim() ?? '') ?? '', PX.full);
+const backRef: string | undefined = cfg.backPhoto;
+const back = backRef ? await printPhoto(backRef, cfg.backCaption ?? captionOf.get(backRef.trim()) ?? '', PX.full) : undefined;
+const reserved = new Set([front?.ref, back?.ref].filter(Boolean));
+
+// Evenly spread picks: 3 out of 13 gives photos 2, 6 and 11.
+const spread = <T,>(arr: T[], k: number) =>
+  k >= arr.length ? arr : Array.from({ length: k }, (_, j) => arr[Math.floor(((j + 0.5) * arr.length) / k)]);
+
+const stories = await Promise.all(
+  posts.map(async (p) => {
+    const { Content } = await render(p.entry);
+    const gallery = p.data.gallery.filter((g) => !reserved.has(g.image.trim()) && g.image.trim() !== p.data.cover?.trim());
+    const inline = spread(gallery, photosPerStory);
+    const rest = gallery.filter((g) => !inline.includes(g));
+    return {
+      id: p.id,
+      Content,
+      missing: p.status === 'missing',
+      json: {
+        title: p.data.title.trim(),
+        kicker: `${p.data.location.trim()} · ${fmt(p.data.date)}`,
+        standfirst: p.data.summary?.trim() ?? '',
+        byline: p.data.author ? `Door ${p.data.author.trim()}` : 'Door Babet & Niels',
+        cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, p.data.coverAlt ?? '', PX.cover),
+        photos: (await Promise.all(inline.map((g) => printPhoto(g.image, g.caption ?? '', PX.inline)))).filter(Boolean),
+        album: (await Promise.all(rest.map((g) => printPhoto(g.image, g.caption ?? '', PX.album, p.data.title.trim())))).filter(Boolean),
+      },
+    };
+  }),
+);
+
+// ── Front page facts ──
+const points = routePoints(all, 'nl');
+// Departure: the first stop in route.yml (the airport), not the first story.
+const firstStop = points.find((p) => p.kind === 'stop');
+const departure = firstStop ? new Date(firstStop.at) : monthStart;
+const until = new Date(Math.min(monthEnd.valueOf(), Date.now()));
+const day = 86400000;
+const daysAway = Math.max(0, Math.floor((until.valueOf() - departure.valueOf()) / day) + 1);
+const km = routeKm(points.filter((p) => p.at <= monthEnd.valueOf()));
+const photoCount = posts.reduce((n, p) => n + p.data.gallery.length + (p.data.cover ? 1 : 0), 0);
+const counters = ((parse(statsYaml)?.counters ?? []) as { label: string; value: number; show?: boolean }[]).filter((c) => c.show && c.value > 0);
+const route = points
+  .filter((p) => p.at >= monthStart.valueOf() && p.at <= monthEnd.valueOf())
+  .map((p) => ({ name: p.location.trim(), date: new Date(p.at).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' }) }))
+  .filter((p, i, arr) => i === 0 || p.name !== arr[i - 1].name);
+const facts = [
+  { n: daysAway, label: daysAway === 1 ? 'dag onderweg' : 'dagen onderweg' },
+  { n: km.toLocaleString('nl-NL'), label: 'kilometer afgelegd' },
+  { n: posts.length, label: posts.length === 1 ? 'verhaal deze maand' : 'verhalen deze maand' },
+  { n: photoCount, label: "foto's deze maand" },
+  ...counters.map((c) => ({ n: c.value, label: c.label })),
+];
+const frontStoryIndex = Math.max(0, posts.findIndex((p) => p.id === cfg.frontStory));
+const frontHeadline: string = cfg.frontHeadline ?? posts[frontStoryIndex]?.data.title ?? '';
+const frontTeaser: string = cfg.frontTeaser ?? posts[frontStoryIndex]?.data.summary ?? '';
+const intro = String(cfg.intro ?? '').trim().split(/\n\s*\n/).filter(Boolean);
+
+// ── Puzzles ──
+const warnings: string[] = [];
+if (!rawConfig) warnings.push(`Geen src/data/print/${month}.yml gevonden: zonder dat bestand zijn er geen puzzels.`);
+if (posts.some((p) => p.status === 'missing')) warnings.push('Niet alle verhalen hebben een Nederlandse vertaling; die staan in de originele taal in de krant.');
+const seedBase = hashSeed(month);
+let ws: ReturnType<typeof wordSearch> | undefined;
+if (cfg.woordzoeker?.words?.length) {
+  try {
+    ws = wordSearch({
+      words: cfg.woordzoeker.words,
+      size: cfg.woordzoeker.size ?? 15,
+      message: cfg.woordzoeker.message ?? 'Travel Engineers',
+      seed: seedBase + (cfg.woordzoeker.seed ?? 0),
+    });
+    if (ws.skipped.length) warnings.push(`Woordzoeker: deze woorden pasten niet en staan er niet in: ${ws.skipped.join(', ')}.`);
+  } catch (e) {
+    warnings.push((e as Error).message);
+  }
+}
+let cw: ReturnType<typeof crossword> | undefined;
+if (cfg.kruiswoord?.clues?.length) {
+  cw = crossword({ clues: cfg.kruiswoord.clues as ClueIn[], maxCols: 21, maxRows: 19, seed: seedBase + (cfg.kruiswoord.seed ?? 0) });
+  if (cw.skipped.length) warnings.push(`Kruiswoordpuzzel: deze woorden pasten niet: ${cw.skipped.join(', ')}.`);
+}
+const messageWords = ws ? ws.message.split(/\s+/).map((w) => letters(w).length).filter(Boolean) : [];
+
+// ── QR code to the blog ──
+const qr = qrcode(0, 'M');
+qr.addData(SITE.url + '/');
+qr.make();
+const qrSvg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+
+const data = { monthLabel, edition, stories: stories.map((s) => s.json) };
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Travel Engineers – krant {monthLabel}</title>
+</head>
+<body>
+  <div id="toolbar">
+    <div>
+      <strong>Travel Engineers · Editie {edition} · {monthLabel}</strong>
+      <span id="status">Krant wordt opgemaakt…</span>
+    </div>
+    <ol class="howto">
+      <li>Wacht tot hierboven <em>Klaar om te printen</em> staat.</li>
+      <li>Druk op <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac: <kbd>⌘</kbd>+<kbd>P</kbd>) en kies <em>Opslaan als PDF</em>.</li>
+      <li>Bij <em>Meer instellingen</em>: Marges <em>Geen</em>, Kop- en voetteksten <em>uit</em>, Achtergrondafbeeldingen <em>aan</em>.</li>
+    </ol>
+    {warnings.length > 0 && <ul class="warn">{warnings.map((w) => <li>{w}</li>)}</ul>}
+    <button type="button" id="print">Printen / PDF</button>
+  </div>
+
+  <main id="paper">
+    <!-- Page 1 -->
+    <section class="sheet front">
+      <div class="area">
+        <div class="ear">
+          <span>Editie {edition} · {monthLabel}</span>
+          <span>Onderweg door Indonesië</span>
+          <span>Prijs: één knuffel</span>
+        </div>
+        <h1 class="masthead">Travel Engineers</h1>
+        <p class="motto">De maandkrant van Babet &amp; Niels</p>
+        {frontHeadline && (
+          <div class="splash">
+            <p class="streamer"><span>{posts[frontStoryIndex]?.data.title}</span> Lees verder op pagina <span class="pg-ref" data-story={frontStoryIndex}></span></p>
+            <h2 class="splash-head">{frontHeadline}</h2>
+            {frontTeaser && <p class="splash-teaser">{frontTeaser}</p>}
+          </div>
+        )}
+        {front && (
+          <figure class="hero">
+            <img src={front.src} width={front.w} height={front.h} alt="" />
+            {front.caption && <figcaption>{front.caption}</figcaption>}
+          </figure>
+        )}
+        <div class="front-grid">
+          <div class="letter">
+            <p class="kicker">Van de redactie</p>
+            {intro.map((p) => <p>{p}</p>)}
+          </div>
+          <div class="index">
+            <p class="kicker">In deze krant</p>
+            <ol>
+              {stories.map((s, i) => (
+                <li><span class="t">{s.json.title}</span><span class="dots"></span><span class="pg-ref" data-story={i}></span></li>
+              ))}
+              <li class="album-ref" hidden><span class="t">Fotoalbum</span><span class="dots"></span><span class="pg-ref" data-sheet="album"></span></li>
+              {ws && <li><span class="t">Woordzoeker</span><span class="dots"></span><span class="pg-ref" data-sheet="ws"></span></li>}
+              {cw && <li><span class="t">Kruiswoordpuzzel</span><span class="dots"></span><span class="pg-ref" data-sheet="cw"></span></li>}
+              <li><span class="t">Foto van de maand</span><span class="dots"></span><span class="pg-ref" data-sheet="back"></span></li>
+            </ol>
+          </div>
+          <div class="facts">
+            <p class="kicker">De reis in cijfers</p>
+            <ul>{facts.map((f) => <li><b>{f.n}</b> {f.label}</li>)}</ul>
+            {route.length > 1 && (
+              <>
+                <p class="kicker">De route deze maand</p>
+                <ol class="route">{route.map((r) => <li><span>{r.name}</span><small>{r.date}</small></li>)}</ol>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story pages and photo album pages are inserted here by the script. -->
+    <div id="after-stories" hidden></div>
+
+    {ws && (
+      <section class="sheet puzzle" data-sheet="ws">
+        <header class="runhead"><span class="section">Puzzels</span><span>Travel Engineers · {monthLabel} · Editie {edition}</span><span class="pg"></span></header>
+        <div class="area">
+          <p class="kicker">Puzzelen met Babet &amp; Niels</p>
+          <h2 class="puzzle-title">Woordzoeker</h2>
+          <p class="instructions">
+            Zoek de woorden hieronder in het raster en streep ze door. Ze staan van links naar rechts, van rechts naar links,
+            van boven naar beneden of schuin. Letters mogen vaker gebruikt worden. De letters die overblijven vormen, van
+            links naar rechts en van boven naar beneden gelezen, een geheime boodschap.
+          </p>
+          <table class="ws-grid" style={`--n:${ws.size}`}>
+            {ws.grid.map((row) => <tr>{row.map((c) => <td>{c}</td>)}</tr>)}
+          </table>
+          <ul class="ws-words">{ws.words.map((w) => <li>{w.toUpperCase()}</li>)}</ul>
+          <div class="message">
+            <p class="kicker">De geheime boodschap</p>
+            <div class="boxes">{messageWords.map((n) => <span class="word">{Array.from({ length: n }, () => <i></i>)}</span>)}</div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {cw && (
+      <section class="sheet puzzle" data-sheet="cw">
+        <header class="runhead"><span class="section">Puzzels</span><span>Travel Engineers · {monthLabel} · Editie {edition}</span><span class="pg"></span></header>
+        <div class="area">
+          <p class="kicker">Puzzelen met Babet &amp; Niels</p>
+          <h2 class="puzzle-title">Kruiswoordpuzzel</h2>
+          <p class="instructions">Alle antwoorden staan in de verhalen van deze maand. Tussen haakjes staat het aantal letters.</p>
+          <table class="cw-grid" style={`--cols:${cw.cols}`}>
+            {cw.grid.map((row, r) => (
+              <tr>{row.map((c, ci) => (c ? <td>{cw!.numbers[r][ci] && <small>{cw!.numbers[r][ci]}</small>}</td> : <td class="x"></td>))}</tr>
+            ))}
+          </table>
+          <div class="clues">
+            <div>
+              <h3>Horizontaal</h3>
+              <ol>{cw.across.map((c) => <li><b>{c.n}</b> {c.clue} <span class="len">({c.len})</span></li>)}</ol>
+            </div>
+            <div>
+              <h3>Verticaal</h3>
+              <ol>{cw.down.map((c) => <li><b>{c.n}</b> {c.clue} <span class="len">({c.len})</span></li>)}</ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="sheet back" data-sheet="back">
+      <header class="runhead"><span class="section">Achterpagina</span><span>Travel Engineers · {monthLabel} · Editie {edition}</span><span class="pg"></span></header>
+      <div class="area">
+        {back && (
+          <>
+            <p class="kicker">Foto van de maand</p>
+            <figure class="hero">
+              <img src={back.src} width={back.w} height={back.h} alt="" />
+              {back.caption && <figcaption>{back.caption}</figcaption>}
+            </figure>
+          </>
+        )}
+        <div class="back-grid">
+          <div class="signoff">
+            <p class="big">Tot volgende maand!</p>
+            <p>Liefs, Babet &amp; Niels</p>
+            <div class="qr">
+              <Fragment set:html={qrSvg} />
+              <p>Alle verhalen en foto's in kleur staan op <b>{SITE.url.replace(/^https?:\/\//, '')}</b>. Scan de code met een telefoon.</p>
+            </div>
+          </div>
+          {(ws || cw) && (
+            <div class="solutions">
+              <div class="flip">
+                <p class="kicker">Oplossingen · niet spieken!</p>
+                <div class="sol-row">
+                  {ws && (
+                    <div>
+                      <table class="ws-grid mini" style={`--n:${ws.size}`}>
+                        {ws.grid.map((row, r) => <tr>{row.map((c, ci) => <td class={ws!.used[r][ci] ? 'on' : 'msg'}>{c}</td>)}</tr>)}
+                      </table>
+                      <p class="sol-msg">{ws.message}</p>
+                    </div>
+                  )}
+                  {cw && (
+                    <table class="cw-grid mini" style={`--cols:${cw.cols}`}>
+                      {cw.grid.map((row) => <tr>{row.map((c) => (c ? <td>{c}</td> : <td class="x"></td>))}</tr>)}
+                    </table>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Story texts, read by the layout script. -->
+  <div id="sources" hidden>
+    {stories.map((s, i) => (
+      <div class="src-body" data-story={i} lang={s.missing ? undefined : 'nl'}><s.Content /></div>
+    ))}
+  </div>
+  <script type="application/json" id="print-data" set:html={JSON.stringify(data)} />
+
+  <script>
+    import { layoutNewspaper } from '../../lib/print-layout';
+    layoutNewspaper();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* Tabloid styling in the spirit of a Dutch popular daily: heavy, condensed
+     "chocoladeletters" headlines, red labels, bold intros and thick black rules,
+     with a calm serif for the reading text. */
+  @page { size: 297mm 420mm; margin: 0; }
+  :root {
+    --head: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+    --display: 'Newsreader Variable', Georgia, serif;
+    --serif: 'Literata Variable', Georgia, serif;
+    --label: 'Archivo Variable', Arial, sans-serif;
+    --ink: #111;
+    --ink-2: #3d3d3d;
+    --red: #d1121b;
+    --navy: #0f1d29;
+    --rule: #111;
+    --col-gap: 6mm;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #7b8188; color: var(--ink); font-family: var(--serif); }
+
+  /* ── Screen only: toolbar and page shadows ── */
+  #toolbar {
+    position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; align-items: center;
+    padding: 0.7rem 1.2rem; background: var(--navy); color: #e8ebe4; font: 14px/1.4 'Figtree Variable', system-ui, sans-serif;
+  }
+  #toolbar #status { margin-left: 0.8rem; color: #e2a11b; font-weight: 600; }
+  #toolbar #status.ready { color: #7fd18b; }
+  #toolbar .howto { margin: 0; padding-left: 1.2rem; font-size: 13px; color: #c9d0d4; }
+  #toolbar .warn { margin: 0; padding-left: 1.2rem; color: #ffb4a8; font-size: 13px; flex-basis: 100%; }
+  #toolbar kbd { font: inherit; border: 1px solid #6f808d; border-radius: 3px; padding: 0 0.25em; }
+  #toolbar button { margin-left: auto; font: 600 14px inherit; padding: 0.55rem 1.1rem; border: 0; border-radius: 999px; background: #e2a11b; color: #121a22; cursor: pointer; }
+  #paper { padding: 10mm 0; }
+  .sheet { margin: 0 auto 10mm; box-shadow: 0 4px 30px rgb(0 0 0 / 0.35); }
+  @media print {
+    body { background: none; }
+    #toolbar { display: none; }
+    #paper { padding: 0; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+
+  /* ── Page frame ── */
+  .sheet {
+    width: 297mm; height: 420mm; padding: 11mm 12mm 13mm; background: #fff; position: relative;
+    overflow: hidden; display: flex; flex-direction: column; break-after: page; page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; }
+  .area { flex: 1; position: relative; min-height: 0; }
+  .runhead {
+    flex: none; display: flex; justify-content: space-between; align-items: center; padding-bottom: 2mm; margin-bottom: 6mm;
+    border-bottom: 1.4mm solid var(--rule); font: 700 9pt var(--label); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .runhead .section {
+    background: var(--red); color: #fff; padding: 1.4mm 3mm 1.2mm; font: 800 15pt/1 var(--head);
+    font-stretch: 75%; letter-spacing: 0.01em;
+  }
+  .runhead .pg { font: 800 11pt var(--head); }
+  .kicker { margin: 0 0 1.5mm; font: 800 9.5pt var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+  img { display: block; background: #e6e6e6; }
+  figure { margin: 0; }
+  figcaption { font: 600 8.5pt/1.35 var(--label); color: var(--ink-2); padding-top: 1.5mm; }
+  figcaption::before { content: ''; display: inline-block; width: 2mm; height: 2mm; margin-right: 1.5mm; background: var(--red); vertical-align: 0.1mm; }
+
+  /* ── Front page ── */
+  .front .area { display: flex; flex-direction: column; }
+  .ear { display: flex; justify-content: space-between; font: 700 10pt var(--label); letter-spacing: 0.05em; text-transform: uppercase; padding-bottom: 2mm; }
+  .ear span:last-child { color: var(--red); }
+  .masthead {
+    margin: 0; padding: 2mm 0 1mm; text-align: center; border-top: 1.4mm solid var(--rule);
+    font: 700 104pt/0.98 var(--display); letter-spacing: -0.02em; font-variation-settings: 'opsz' 72;
+  }
+  .motto { margin: 0 0 4mm; padding: 1.6mm 0; text-align: center; background: var(--navy); color: #fff; font: 800 12pt var(--head); font-stretch: 80%; letter-spacing: 0.2em; text-transform: uppercase; }
+  .splash { margin-bottom: 3mm; }
+  .streamer { margin: 0 0 2mm; font: 700 10pt var(--label); text-transform: uppercase; letter-spacing: 0.04em; }
+  .streamer span:first-child { background: var(--red); color: #fff; padding: 1mm 2.5mm; margin-right: 2mm; }
+  .splash-head { margin: 0; text-wrap: balance; font: 900 62pt/0.9 var(--head); font-stretch: 68%; letter-spacing: -0.01em; }
+  .splash-teaser { margin: 2.5mm 0 0; font: 700 12.5pt/1.35 var(--label); max-width: 88%; }
+  .hero img { width: 100%; height: 132mm; object-fit: cover; }
+  .back .hero img { height: 215mm; }
+  .hero figcaption { font-size: 9.5pt; }
+  .front-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: var(--col-gap); margin-top: 4mm; padding-top: 3mm; border-top: 1.4mm solid var(--rule); }
+  .front-grid > div + div { border-left: 0.3mm solid #999; padding-left: var(--col-gap); }
+  .letter p:not(.kicker) { margin: 0 0 1.8mm; font: 10pt/1.42 var(--serif); }
+  .letter p:last-child { font-style: italic; }
+  .index ol { list-style: none; margin: 0 0 4mm; padding: 0; font: 700 11pt/1.25 var(--label); }
+  .index li { display: flex; align-items: baseline; gap: 1.5mm; padding: 1.3mm 0; border-bottom: 0.3mm solid #ddd; }
+  .index .dots { flex: 1; }
+  .index .pg-ref { font: 900 13pt var(--head); color: var(--red); }
+  .facts ul { list-style: none; margin: 0 0 3mm; padding: 0; font: 10pt/1.25 var(--serif); }
+  .facts li { padding: 0.7mm 0; }
+  .facts b { font: 900 15pt var(--head); font-stretch: 75%; color: var(--red); }
+  .route { list-style: none; margin: 0; padding: 0 0 0 4mm; border-left: 0.7mm solid var(--red); font: 9.5pt/1.25 var(--serif); }
+  .route li { position: relative; padding: 0.6mm 0; display: flex; justify-content: space-between; gap: 2mm; }
+  .route li::before { content: ''; position: absolute; left: -5.7mm; top: 1.8mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: #fff; border: 0.6mm solid var(--red); }
+  .route small { font: 600 8.5pt var(--label); color: var(--ink-2); white-space: nowrap; }
+
+  /* ── Story pages (built by the script) ── */
+  .col { position: absolute; display: flow-root; }
+  .col p, .col li { font: 11pt/1.45 var(--serif); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  .col p { margin: 0 0 2.2mm; }
+  .col p.lead::first-line { font-weight: 700; }
+  .col p.lead::first-letter { float: left; font: 900 46pt/0.78 var(--head); font-stretch: 75%; padding: 1.4mm 1.8mm 0 0; color: var(--red); }
+  .col h2, .col h3, .col h4 { font: 800 15pt/1.15 var(--head); font-stretch: 80%; margin: 3mm 0 1.5mm; }
+  .col blockquote { margin: 2mm 0; padding-left: 3mm; border-left: 0.8mm solid var(--red); font-style: italic; }
+  .col ul, .col ol { margin: 0 0 2.2mm; padding-left: 5mm; }
+  .col img { max-width: 100%; height: auto; }
+  .col figure.inline { margin: 1mm 0 4mm; }
+  .col figure.inline img { width: 100%; object-fit: cover; }
+  .story-head { position: absolute; left: 0; right: 0; }
+  .story-head .kicker { display: inline-block; background: var(--red); color: #fff; padding: 1.2mm 2.5mm 1mm; margin-bottom: 2.5mm; }
+  .story-head h2 { margin: 0 0 2.5mm; text-wrap: balance; font: 900 64pt/0.9 var(--head); font-stretch: 68%; letter-spacing: -0.01em; }
+  .story-head .standfirst { margin: 0 0 2mm; font: 700 13pt/1.35 var(--label); max-width: 80%; }
+  .story-head .byline { margin: 0; font: 600 9pt var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  .story-head.cont { display: flex; align-items: baseline; gap: 3mm; border-bottom: 0.4mm solid var(--rule); padding-bottom: 1.5mm; }
+  .story-head.cont .kicker { margin: 0; }
+  .story-head.cont h2 { font-size: 22pt; margin: 0; }
+  .cover { position: absolute; }
+  .cover img { width: 100%; object-fit: cover; }
+  .story-rule { position: absolute; left: 0; right: 0; border-top: 1.4mm solid var(--rule); }
+  .album-title { position: absolute; left: 0; right: 0; }
+  .album-title h2 { margin: 0; font: 900 48pt/0.95 var(--head); font-stretch: 68%; }
+  .album-photo { position: absolute; }
+  .album-photo img { width: 100%; object-fit: cover; }
+  .album-photo figcaption { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+  /* ── Puzzle pages ── */
+  .puzzle .area { display: flex; flex-direction: column; align-items: center; }
+  .puzzle .kicker, .puzzle-title, .instructions { align-self: stretch; }
+  .puzzle-title { margin: 0 0 3mm; font: 900 70pt/0.9 var(--head); font-stretch: 68%; }
+  .instructions { margin: 0 0 7mm; font: 700 12pt/1.45 var(--label); max-width: 230mm; }
+  table { border-collapse: collapse; }
+  .ws-grid td {
+    width: 15mm; height: 15mm; border: 0.3mm solid #555; text-align: center; vertical-align: middle; padding: 0;
+    font: 700 19pt var(--label);
+  }
+  .ws-words { list-style: none; columns: 5; column-gap: 6mm; margin: 8mm 0 0; padding: 0; align-self: stretch; font: 700 12pt/1.75 var(--label); letter-spacing: 0.04em; }
+  .message { margin-top: auto; align-self: stretch; padding-top: 4mm; border-top: 1.4mm solid var(--rule); }
+  .boxes { display: flex; flex-wrap: wrap; gap: 3mm 8mm; }
+  .boxes .word { display: flex; gap: 1.2mm; }
+  .boxes i { width: 11mm; height: 12mm; border: 0.4mm solid var(--ink); }
+  .cw-grid td { width: calc(250mm / var(--cols)); height: calc(250mm / var(--cols)); padding: 0; border: 0.35mm solid #222; position: relative; }
+  .cw-grid td.x { border: none; }
+  .cw-grid td small { position: absolute; top: 0.5mm; left: 0.8mm; font: 700 7.5pt var(--label); }
+  .clues { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-self: stretch; margin-top: 7mm; }
+  .clues h3 { margin: 0 0 2mm; display: inline-block; background: var(--red); color: #fff; padding: 1mm 2.5mm; font: 800 12pt var(--head); font-stretch: 80%; letter-spacing: 0.06em; text-transform: uppercase; }
+  .clues ol { list-style: none; margin: 0; padding: 0; font: 11pt/1.4 var(--serif); }
+  .clues li { padding: 0.8mm 0 0.8mm 8mm; text-indent: -8mm; }
+  .clues b { display: inline-block; width: 8mm; text-indent: 0; font-family: var(--label); font-weight: 800; }
+  .clues .len { color: var(--ink-2); white-space: nowrap; }
+
+  /* ── Back page ── */
+  .back .area { display: flex; flex-direction: column; }
+  .back-grid { flex: 1; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8mm; margin-top: 5mm; padding-top: 5mm; border-top: 1.4mm solid var(--rule); min-height: 0; }
+  .signoff .big { margin: 0 0 2mm; font: 900 44pt/0.92 var(--head); font-stretch: 68%; }
+  .signoff p { margin: 0 0 4mm; font: 700 14pt var(--label); }
+  .qr { display: flex; gap: 5mm; align-items: center; margin-top: 8mm; }
+  .qr svg { width: 30mm; height: 30mm; flex: none; }
+  .qr p { font: 10pt/1.4 var(--serif); margin: 0; }
+  .solutions { border-left: 0.3mm solid #999; padding-left: 8mm; }
+  .flip { transform: rotate(180deg); }
+  .sol-row { display: flex; gap: 8mm; align-items: flex-start; }
+  .ws-grid.mini td { width: 4.3mm; height: 4.3mm; font: 700 6.5pt var(--label); border-color: #bbb; }
+  .ws-grid.mini td.msg { background: #f6c9c9; color: var(--red); }
+  .ws-grid.mini td.on { color: #999; }
+  .sol-msg { margin: 1.5mm 0 0; font: 800 8pt var(--label); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cw-grid.mini td { width: 4mm; height: 4mm; font: 700 6pt var(--label); text-align: center; border-width: 0.2mm; }
+</style>
