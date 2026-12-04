@@ -1,6 +1,6 @@
 ---
 author: "Babet "
-title: "Advanced scuba engineers "
+title: "Een paar “saaie” dagen "
 date: 2026-12-04
 lang: nl
 location: "Manta Dive "
