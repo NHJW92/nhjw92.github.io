@@ -8,6 +8,30 @@ lat: -8.3507
 lng: 116.0386
 travel: walk
 draft: true
+gallery:
+  - image: cf:6784fb54-905c-4eb7-6d3b-a9c721d5e100@2880x3840
+    caption: Onze nieuwe vrienden Gijs en Tessa
+  - image: cf:dc8f7214-a91b-43c2-5042-b792cc3a5b00@2880x3840
+    caption: Niels die nieuwe vrienden aan het maken is in het zwembad met een
+      opgeblazen zwembroek
+  - image: cf:86cb46e7-374e-42ea-761e-5fdc356bff00@2880x3840
+    caption: Kokosnootje
+  - image: cf:10c25ce0-352e-4c2d-4d91-1533d46a2f00@2880x3840
+    caption: 0.625 L Bintang
+  - image: cf:fc9da1c6-dd09-4d5a-0487-1a0eb5be0900@2880x3840
+    caption: Weer gerepareerd
+  - image: cf:3ffe4454-cb9e-4ec6-a72b-0427000e9200@1206x2622
+    caption: Bellen met de fam
+  - image: cf:39619890-fcb7-4d7b-7507-81029a36ee00@2880x3840
+    caption: ???
+  - image: cf:3f9bcab5-8832-4f3c-fcf9-0824d0894100@2880x3840
+    caption: Heel veel chillen
+  - image: cf:65583cac-4876-4169-2874-b97c67c1f500@2880x3840
+    caption: Tipsea Turle happy hour
+  - image: cf:d56f81bf-d05a-41b0-09d6-44f8f5beaf00@1206x2622
+    caption: Bellen met oma
+  - image: cf:af19fd7a-78a5-44bf-7007-a79920772b00@2880x3840
+    caption: 1x regen gehad, wel hele straten onder water
 ---
 Welkom terug, lieve lezers! Het is alweer een week geleden sinds onze laatste post, dus tijd voor een update!
 
