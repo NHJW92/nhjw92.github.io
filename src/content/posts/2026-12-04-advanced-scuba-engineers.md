@@ -3,9 +3,9 @@ author: "Babet "
 title: "Een paar “saaie” dagen "
 date: 2026-12-04
 lang: nl
-location: "Manta Dive "
-lat: -8.3535
-lng: 116.0436
+location: "Tipsea turtle "
+lat: -8.3507
+lng: 116.0386
 travel: walk
 draft: true
 ---
