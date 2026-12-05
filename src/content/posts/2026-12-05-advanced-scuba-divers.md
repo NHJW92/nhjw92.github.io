@@ -4,6 +4,9 @@ title: "Advanced Scuba Divers "
 date: 2026-12-05
 lang: nl
 location: "Manta dive "
+lat: -8.3534
+lng: 116.0436
+travel: walk
 draft: true
 ---
 Lieve lezers, hierbij het verhaal over onze advanced open water duikbrevet! 
