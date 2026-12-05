@@ -7,12 +7,12 @@ location: "Tipsea turtle "
 lat: -8.3507
 lng: 116.0386
 travel: walk
-draft: true
 gallery:
   - image: cf:6784fb54-905c-4eb7-6d3b-a9c721d5e100@2880x3840
     caption: Onze nieuwe vrienden Gijs en Tessa
   - image: cf:dc8f7214-a91b-43c2-5042-b792cc3a5b00@2880x3840
-    caption: Niels die nieuwe vrienden aan het maken is in het zwembad met een
+    caption: >-
+      Niels die nieuwe vrienden aan het maken is in het zwembad met een
       opgeblazen zwembroek
   - image: cf:86cb46e7-374e-42ea-761e-5fdc356bff00@2880x3840
     caption: Kokosnootje
@@ -32,6 +32,7 @@ gallery:
     caption: Bellen met oma
   - image: cf:af19fd7a-78a5-44bf-7007-a79920772b00@2880x3840
     caption: 1x regen gehad, wel hele straten onder water
+draft: true
 ---
 Welkom terug, lieve lezers! Het is alweer een week geleden sinds onze laatste post, dus tijd voor een update!
 
@@ -47,4 +48,4 @@ Na het eten gingen we terug naar het hostel voor happy hour (helaas dus weer een
 
 De volgende ochtend kwamen we ons bed uit en zaten Tessa, Erna en Gijs al bij het zwembad. Blijkbaar hadden Erna en Gijs samen op de kamer van Gijs geslapen en had zijn kamergenoot dat niet helemaal fijn gevonden. Toen Gijs en Erna de kamer uit gingen om te ontbijten, had die kamergenoot namelijk een emmer water gepakt en het hele bed van Gijs natgemaakt. Gelukkig hangen er camera’s in de gangen van het hostel en hebben we de footage terug kunnen kijken. Hilarisch! Op maandag hadden we nog steeds een chilldag, want ik kon helaas nog niet zo veel. Ik heb samen met Tessa een massage genomen, met oma gebeld en daarna zijn we met z’n allen uit eten gegaan. We zijn die avond een beetje op tijd naar bed gegaan, want de volgende dag mocht ik eindelijk weer het water in! Niels en ik hadden dus ook meteen onze Advanced Course ingepland.
 
-Hoe dat ging, lees je in het volgende verhaal!
+Hoe dat afliep lees je in het volgende verhaal!
