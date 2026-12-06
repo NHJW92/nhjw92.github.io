@@ -7,9 +7,9 @@ location: "Tipsea turtle "
 lat: -8.3507
 lng: 116.0386
 travel: walk
+cover: cf:7a75a492-c874-4637-396a-ff96d5e4d700@2880x3840
+coverAlt: Onze nieuwe vrienden Gijs en Tessa
 gallery:
-  - image: cf:6784fb54-905c-4eb7-6d3b-a9c721d5e100@2880x3840
-    caption: Onze nieuwe vrienden Gijs en Tessa
   - image: cf:dc8f7214-a91b-43c2-5042-b792cc3a5b00@2880x3840
     caption: >-
       Niels die nieuwe vrienden aan het maken is in het zwembad met een
@@ -33,8 +33,6 @@ gallery:
   - image: cf:af19fd7a-78a5-44bf-7007-a79920772b00@2880x3840
     caption: 1x regen gehad, wel hele straten onder water
 draft: true
-cover: cf:7a75a492-c874-4637-396a-ff96d5e4d700@2880x3840
-coverAlt: Onze nieuwe vrienden Gijs en Tessa
 ---
 Welkom terug, lieve lezers! Het is alweer een week geleden sinds onze laatste post, dus tijd voor een update!
 
