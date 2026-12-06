@@ -33,6 +33,8 @@ gallery:
   - image: cf:af19fd7a-78a5-44bf-7007-a79920772b00@2880x3840
     caption: 1x regen gehad, wel hele straten onder water
 draft: true
+cover: cf:7a75a492-c874-4637-396a-ff96d5e4d700@2880x3840
+coverAlt: Onze nieuwe vrienden Gijs en Tessa
 ---
 Welkom terug, lieve lezers! Het is alweer een week geleden sinds onze laatste post, dus tijd voor een update!
 
