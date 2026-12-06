@@ -32,7 +32,7 @@ gallery:
     caption: Chillingss
   - image: cf:df0bf62b-79da-4fae-5282-b6e7e51c4c00@2880x3840
     caption: Lekker gesponsord koffietjeee
-draft: true
+draft: false
 ---
 Lieve lezers, hierbij het verhaal over onze advanced open water duikbrevet! 
 
