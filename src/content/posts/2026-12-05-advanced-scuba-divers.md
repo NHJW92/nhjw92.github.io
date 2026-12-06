@@ -8,6 +8,31 @@ lat: -8.3534
 lng: 116.0436
 travel: walk
 draft: true
+gallery:
+  - image: cf:d2678e8b-0287-4444-fb44-536aa81e0900@3840x2160
+    caption: Babet de advanced scuba engineer
+  - image: cf:02c92fab-260d-4818-5ac8-99183142a500@2880x3840
+    caption: Lekker visje besteld
+  - image: cf:68286408-0122-4925-f693-ce9496ab0900@1206x2622
+    caption: Bintang gewonnen
+  - image: cf:52592e97-d46e-40a5-d0de-bc8aa5386200@2880x3840
+    caption: Felt cute, might delete later
+  - image: cf:3f5590e8-c898-408f-42e3-bddb67db9700@3840x2880
+    caption: Onze nieuwe brillen!
+  - image: cf:456f1e44-0ec0-4dd7-c960-516f348c6200@2880x3840
+    caption: Before haircut
+  - image: cf:eeb0dc6d-d0e9-41af-4cdd-8ac91efe1c00@2880x3840
+    caption: After haircut
+  - image: cf:d2928227-1076-4f45-27fd-f8bb92d69800@2880x3840
+    caption: Walvis aangespoeld😉
+  - image: cf:d80db66f-53d0-4f3e-6971-2eebebe62a00@2316x3088
+    caption: Zonsondergang kijken
+  - image: cf:1d09c9d9-2af4-441c-927f-bd5f5843be00@3840x2880
+    caption: De zonsondergang
+  - image: cf:a288e2c4-9cda-4582-529d-d783b79b6000@3021x3736
+    caption: Chillingss
+  - image: cf:df0bf62b-79da-4fae-5282-b6e7e51c4c00@2880x3840
+    caption: Lekker gesponsord koffietjeee
 ---
 Lieve lezers, hierbij het verhaal over onze advanced open water duikbrevet! 
 
