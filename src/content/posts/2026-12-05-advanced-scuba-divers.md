@@ -7,10 +7,9 @@ location: "Manta dive "
 lat: -8.3534
 lng: 116.0436
 travel: walk
-draft: true
+cover: cf:27e26721-be07-40e0-bf7b-e98fef4a8e00@3840x2160
+coverAlt: Babet de advanced scuba engineer
 gallery:
-  - image: cf:d2678e8b-0287-4444-fb44-536aa81e0900@3840x2160
-    caption: Babet de advanced scuba engineer
   - image: cf:02c92fab-260d-4818-5ac8-99183142a500@2880x3840
     caption: Lekker visje besteld
   - image: cf:68286408-0122-4925-f693-ce9496ab0900@1206x2622
@@ -33,8 +32,7 @@ gallery:
     caption: Chillingss
   - image: cf:df0bf62b-79da-4fae-5282-b6e7e51c4c00@2880x3840
     caption: Lekker gesponsord koffietjeee
-cover: cf:27e26721-be07-40e0-bf7b-e98fef4a8e00@3840x2160
-coverAlt: Babet de advanced scuba engineer
+draft: true
 ---
 Lieve lezers, hierbij het verhaal over onze advanced open water duikbrevet! 
 
