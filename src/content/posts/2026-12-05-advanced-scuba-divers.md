@@ -33,6 +33,8 @@ gallery:
     caption: Chillingss
   - image: cf:df0bf62b-79da-4fae-5282-b6e7e51c4c00@2880x3840
     caption: Lekker gesponsord koffietjeee
+cover: cf:27e26721-be07-40e0-bf7b-e98fef4a8e00@3840x2160
+coverAlt: Babet de advanced scuba engineer
 ---
 Lieve lezers, hierbij het verhaal over onze advanced open water duikbrevet! 
 
