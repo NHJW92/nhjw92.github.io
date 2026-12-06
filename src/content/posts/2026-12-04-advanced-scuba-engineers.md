@@ -32,7 +32,7 @@ gallery:
     caption: Bellen met oma
   - image: cf:af19fd7a-78a5-44bf-7007-a79920772b00@2880x3840
     caption: 1x regen gehad, wel hele straten onder water
-draft: true
+draft: false
 ---
 Welkom terug, lieve lezers! Het is alweer een week geleden sinds onze laatste post, dus tijd voor een update!
 
