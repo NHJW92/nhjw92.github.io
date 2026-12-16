@@ -8,6 +8,9 @@ lat: 8.55
 lng: 119.4833
 travel: boat
 draft: true
+gallery:
+  - image: cf:2209d451-d25d-4fb2-7982-580b1db48c00@1536x2048
+    caption: Average komodo dragon be like
 ---
 There we are again after many busy days that made it hard to reflect on everything that happened as we were busy creating new memories almost all the time. When we last posted we had just finished the advanced scuba diving license and after that we did a last fun dive in the gilis. After, we began preparing for the komodo tour, a 4 day and 3 night long tour on a boat from lombok via komodo toward labuan bajo, the next place we would stay at for a few nights.
 
