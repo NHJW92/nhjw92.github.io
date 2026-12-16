@@ -11,6 +11,36 @@ draft: true
 gallery:
   - image: cf:2209d451-d25d-4fb2-7982-580b1db48c00@1536x2048
     caption: Average komodo dragon be like
+  - image: cf:ba616682-8c17-43c0-6899-eefa3a2cd400@1536x2730
+    caption: On our way to the boat
+  - image: cf:664d584f-9e4f-4cb5-17a5-20b44e896a00@1536x2048
+    caption: First day of sailing
+  - image: cf:6fd285e0-82e2-4c5a-df22-76a71d83fb00@1536x2048
+    caption: First sunset of the trip
+  - image: cf:2d33c792-ffda-4ac2-d653-6489a9669b00@2048x1536
+    caption: Layong on deck at night watching the stars
+  - image: cf:822441b8-f36a-47e0-ccd8-19bc4d01b600@1536x2048
+    caption: Group pic without Niels
+  - image: cf:7fb67a43-46d4-4c7e-e246-abeba56e8400@1536x2048
+    caption: Babet caught a tuna
+  - image: cf:7a4748ae-85c7-48b8-eb88-8a505e667e00@1536x2048
+    caption: Sunset number 3 I think
+  - image: cf:b9a02e36-18e3-464e-2637-0edd0ecb7c00@1536x2048
+    caption: Hike foto from day one
+  - image: cf:463457f6-d995-40b4-8f9d-8d48c2593500@1536x2048
+    caption: Sharing the sunset
+  - image: cf:904ec248-b0f6-4f51-e124-30adef478300@1536x2048
+    caption: Babet and Maud
+  - image: cf:504e41ac-e2b1-43f5-36cd-628ed69aaf00@1536x2048
+    caption: Early morning on the boat
+  - image: cf:13fedb37-a4a1-43d9-c11e-290862ebd700@1536x2048
+    caption: Small komodo dragon
+  - image: cf:ff358f10-b641-43a7-bff2-b7ba60d99800@1536x2048
+    caption: Large komodo dragon
+  - image: cf:b27fc1d0-4cc9-4690-f6ef-18cc52a01600@1536x2048
+    caption: Deer at pink beach
+  - image: cf:7a864927-ff39-4890-4571-89b6ed47dd00@2048x1536
+    caption: The classic komodo instagram picture
 ---
 There we are again after many busy days that made it hard to reflect on everything that happened as we were busy creating new memories almost all the time. When we last posted we had just finished the advanced scuba diving license and after that we did a last fun dive in the gilis. After, we began preparing for the komodo tour, a 4 day and 3 night long tour on a boat from lombok via komodo toward labuan bajo, the next place we would stay at for a few nights.
 
