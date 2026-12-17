@@ -2,9 +2,8 @@
 title: Komodo Tour(ist)
 location: Komodo
 summary: Unsere letzten Tage auf Gili und die Komodo-Tour von Lombok nach Flores.
-coverAlt: ""
+coverAlt: Der durchschnittliche Komodowaran so
 captions:
-  - Der durchschnittliche Komodowaran so
   - Auf dem Weg zum Boot
   - Erster Segeltag
   - Erster Sonnenuntergang der Reise
@@ -22,7 +21,7 @@ captions:
   - Das klassische Komodo-Instagramfoto
   - Schnorcheln mit Walhaien
 sourceLang: en
-sourceHash: 372be208c321a2b5
+sourceHash: 650cfc6873efcd79
 translatedBy: editorial translation
 ---
 Da sind wir wieder, nach vielen vollen Tagen, in denen kaum Zeit blieb, über alles nachzudenken, was passiert ist, weil wir fast ständig damit beschäftigt waren, neue Erinnerungen zu sammeln. Als wir das letzte Mal gepostet haben, hatten wir gerade unseren Advanced-Tauchschein gemacht, und danach haben wir noch einen letzten Fun Dive auf den Gilis gemacht. Dann fingen wir an, uns auf die Komodo-Tour vorzubereiten: eine Tour mit 4 Tagen und 3 Nächten auf einem Boot, von Lombok über Komodo nach Labuan Bajo, unserem nächsten Ziel für ein paar Nächte.

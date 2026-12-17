@@ -5,8 +5,8 @@ counters:
   - label: nasi/mie goreng gegeten
     label_en: nasi/mie goreng eaten
     label_de: Nasi/Mie Goreng gegessen
-    value: 5
-    place: Bali
+    value: 25
+    place: ''
     show: true
   - label: keer Bali belly
     label_en: bouts of Bali belly

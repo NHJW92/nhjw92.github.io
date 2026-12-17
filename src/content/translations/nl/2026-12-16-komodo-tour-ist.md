@@ -2,9 +2,8 @@
 title: Komodo Tour(ist)
 location: Komodo
 summary: Onze laatste dagen op Gili en de Komodo-tour van Lombok naar Flores.
-coverAlt: ""
+coverAlt: Gemiddelde komodovaraan be like
 captions:
-  - Gemiddelde komodovaraan be like
   - Op weg naar de boot
   - Eerste dag varen
   - Eerste zonsondergang van de trip
@@ -22,7 +21,7 @@ captions:
   - De klassieke Komodo-instagramfoto
   - Snorkelen met walvishaaien
 sourceLang: en
-sourceHash: 372be208c321a2b5
+sourceHash: 650cfc6873efcd79
 translatedBy: editorial translation
 ---
 Daar zijn we weer, na een heleboel drukke dagen waarin we amper tijd hadden om stil te staan bij alles wat er gebeurde, omdat we bijna constant bezig waren nieuwe herinneringen te maken. Toen we de vorige keer iets postten, hadden we net ons advanced-duikbrevet gehaald, en daarna hebben we nog een laatste fun dive op de Gili's gedaan. Daarna begonnen we ons voor te bereiden op de Komodo-tour: een tour van 4 dagen en 3 nachten op een boot, van Lombok via Komodo naar Labuan Bajo, de volgende plek waar we een paar nachten zouden blijven.

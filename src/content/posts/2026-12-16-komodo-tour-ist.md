@@ -10,9 +10,9 @@ travel: boat
 summary: >-
   Our final days in Gili and the Komodo tour from Lombok to
   Flores.               
+cover: cf:2209d451-d25d-4fb2-7982-580b1db48c00@1536x2048
+coverAlt: Average Komodo dragon be like
 gallery:
-  - image: cf:2209d451-d25d-4fb2-7982-580b1db48c00@1536x2048
-    caption: Average Komodo dragon be like
   - image: cf:ba616682-8c17-43c0-6899-eefa3a2cd400@1536x2730
     caption: On our way to the boat
   - image: cf:664d584f-9e4f-4cb5-17a5-20b44e896a00@1536x2048
