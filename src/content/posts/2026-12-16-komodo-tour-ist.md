@@ -45,7 +45,7 @@ gallery:
     caption: The classic komodo instagram picture
   - image: cf:78cd8cd1-aa86-44de-eac2-49af25fd8b00@1206x2622
     caption: Snorkling with whale sharks
-draft: true
+draft: false
 ---
 There we are again after many busy days that made it hard to reflect on everything that happened as we were busy creating new memories almost all the time. When we last posted we had just finished the advanced scuba diving license and after that we did a last fun dive in the gilis. After, we began preparing for the komodo tour, a 4 day and 3 night long tour on a boat from lombok via komodo toward labuan bajo, the next place we would stay at for a few nights.
 
