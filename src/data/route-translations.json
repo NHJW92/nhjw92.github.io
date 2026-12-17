@@ -18,5 +18,30 @@
     "nl": "Met de auto.",
     "en": "By car.",
     "de": "Mit dem Auto."
+  },
+  "Boat from Gili T to Lombok.": {
+    "nl": "Met de boot van Gili T naar Lombok.",
+    "en": "Boat from Gili T to Lombok.",
+    "de": "Mit dem Boot von Gili T nach Lombok."
+  },
+  "Bus across Lombok to the boat for the Komodo tour.": {
+    "nl": "Met de bus dwars over Lombok naar de boot voor de Komodo-tour.",
+    "en": "Bus across Lombok to the boat for the Komodo tour.",
+    "de": "Mit dem Bus quer über Lombok zum Boot für die Komodo-Tour."
+  },
+  "Sunset hike on the first evening of the boat trip.": {
+    "nl": "Zonsondergangwandeling op de eerste avond van de boottocht.",
+    "en": "Sunset hike on the first evening of the boat trip.",
+    "de": "Sonnenuntergangswanderung am ersten Abend der Bootstour."
+  },
+  "Snorkelling with whale sharks at sunrise.": {
+    "nl": "Snorkelen met walvishaaien bij zonsopkomst.",
+    "en": "Snorkelling with whale sharks at sunrise.",
+    "de": "Schnorcheln mit Walhaien bei Sonnenaufgang."
+  },
+  "End of the boat trip.": {
+    "nl": "Einde van de boottocht.",
+    "en": "End of the boat trip.",
+    "de": "Ende der Bootstour."
   }
 }

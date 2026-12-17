@@ -22,3 +22,66 @@ stops:
     lat: -8.5302
     lng: 115.5087
     travel: car
+  - name: Senggigi
+    note: Boat from Gili T to Lombok.
+    date: 2026-12-07 10:30
+    lat: -8.4911
+    lng: 116.0436
+    travel: boat
+  - name: Kayangan Harbour
+    note: Bus across Lombok to the boat for the Komodo tour.
+    date: 2026-12-07 16:00
+    lat: -8.4867
+    lng: 116.7142
+    travel: bus
+  - name: Kenawa Island
+    note: Sunset hike on the first evening of the boat trip.
+    date: 2026-12-07 18:00
+    lat: -8.4965
+    lng: 116.8395
+    travel: boat
+    # via: points the boat passes on its way to the NEXT point on the map (drawn as a smooth curve)
+    via:
+      - [-8.41, 116.82]
+      - [-8.33, 116.9]
+      - [-8.29, 117.1]
+      - [-8.24, 117.28]
+      - [-8.06, 117.38]
+      - [-8.05, 117.6]
+      - [-8.09, 117.705]
+      - [-8.15, 117.705]
+      - [-8.21, 117.7]
+      - [-8.27, 117.665]
+      - [-8.34, 117.66]
+      - [-8.42, 117.7]
+      - [-8.48, 117.81]
+      - [-8.52, 117.93]
+  - name: Saleh Bay
+    note: Snorkelling with whale sharks at sunrise.
+    date: 2026-12-08 06:00
+    lat: -8.56
+    lng: 118.02
+    travel: boat
+    via:
+      - [-8.5, 117.9]
+      - [-8.44, 117.75]
+      - [-8.36, 117.66]
+      - [-8.28, 117.665]
+      - [-8.21, 117.7]
+      - [-8.15, 117.705]
+      - [-8.08, 117.71]
+      - [-8.02, 117.78]
+      - [-7.99, 117.92]
+      - [-7.98, 118.15]
+      - [-8.0, 118.5]
+      - [-8.08, 118.85]
+      - [-8.03, 119.15]
+      - [-8.1, 119.38]
+      - [-8.3, 119.4]
+      - [-8.42, 119.42]
+  - name: Labuan Bajo
+    note: End of the boat trip.
+    date: 2026-12-10 16:00
+    lat: -8.4964
+    lng: 119.8877
+    travel: boat

@@ -14,7 +14,7 @@ export function formatCoords(lat: number, lng: number) {
   return `${part(lat, 'N', 'S')} ${part(lng, 'E', 'W')}`;
 }
 
-function haversine(a: MapPoint, b: MapPoint) {
+function haversine(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const R = 6371;
   const rad = (x: number) => (x * Math.PI) / 180;
   const dLat = rad(b.lat - a.lat);
@@ -23,10 +23,13 @@ function haversine(a: MapPoint, b: MapPoint) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-/** Straight-line kilometres along the route, leg by leg. */
+/** Kilometres along the route, leg by leg (straight lines, or through a leg's via points). */
 export function routeKm(points: MapPoint[]) {
   let km = 0;
-  for (let i = 1; i < points.length; i++) km += haversine(points[i - 1], points[i]);
+  for (let i = 1; i < points.length; i++) {
+    const path = [points[i - 1], ...(points[i].via ?? []).map(([lat, lng]) => ({ lat, lng })), points[i]];
+    for (let j = 1; j < path.length; j++) km += haversine(path[j - 1], path[j]);
+  }
   return Math.round(km);
 }
 

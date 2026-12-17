@@ -36,10 +36,11 @@ const showGround = [...modes].some((m) => m !== 'flight' && m !== 'boat' && m !=
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import { legPath } from '../lib/legpath';
 
   type Point = {
     kind: 'story' | 'stop'; title: string; url?: string; date: string; location: string;
-    note?: string; lat: number; lng: number; travel: string;
+    note?: string; lat: number; lng: number; travel: string; via?: [number, number][];
   };
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -94,7 +95,7 @@ const showGround = [...modes].some((m) => m !== 'flight' && m !== 'boat' && m !=
       const b: [number, number] = [points[i].lat, points[i].lng];
       const mode = points[i].travel;
       if (mode === 'flight') L.polyline(arc(a, b), STYLE.flight).addTo(map);
-      else L.polyline([a, b], mode === 'boat' ? STYLE.boat : STYLE.ground).addTo(map);
+      else L.polyline(legPath(a, b, points[i].via), mode === 'boat' ? STYLE.boat : STYLE.ground).addTo(map);
     }
 
     points.forEach((p, i) => {

@@ -75,6 +75,8 @@ export type MapPoint = {
   lng: number;
   /** How the traveller arrived at this point; styles the leg leading here. */
   travel: TravelMode;
+  /** Points the leg leading here passes through (drawn as a curve). */
+  via?: [number, number][];
   /** Arrival time (ms since epoch). */
   at: number;
   /** Island or region, undefined outside Indonesia. */
@@ -92,6 +94,8 @@ const stopSchema = z.object({
         lng: z.coerce.number(),
         travel: z.enum(TRAVEL_MODES).optional().nullable(),
         island: z.string().optional().nullable(),
+        /** Points the leg from this stop to the NEXT point passes through. */
+        via: z.array(z.tuple([z.coerce.number(), z.coerce.number()])).optional().nullable(),
       }),
     )
     .nullable()
@@ -129,6 +133,7 @@ export function routePoints(posts: Post[], lang: Lang): MapPoint[] {
     }));
   const stops = routeStops().map((s) => ({
     at: s.date.valueOf(),
+    viaNext: s.via ?? undefined,
     point: {
       kind: 'stop' as const,
       title: s.name,
@@ -142,5 +147,9 @@ export function routePoints(posts: Post[], lang: Lang): MapPoint[] {
       island: islandFor(s.lat, s.lng, s.island),
     },
   }));
-  return [...stories, ...stops].sort((a, b) => a.at - b.at).map((x) => x.point);
+  const sorted: { at: number; point: MapPoint; viaNext?: [number, number][] }[] = [...stories, ...stops].sort((a, b) => a.at - b.at);
+  return sorted.map((x, i) => {
+    const via = sorted[i - 1]?.viaNext;
+    return via?.length ? { ...x.point, via } : x.point;
+  });
 }

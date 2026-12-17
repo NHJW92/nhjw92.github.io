@@ -8,7 +8,7 @@ import { LOCALES, t, type Lang } from '../i18n/ui';
 interface Props { points: MapPoint[]; lang: Lang }
 const { points, lang } = Astro.props;
 const s = t(lang).statsPage;
-const data = points.map((p) => ({ lat: p.lat, lng: p.lng, at: p.at, travel: p.travel, location: p.location, kind: p.kind }));
+const data = points.map((p) => ({ lat: p.lat, lng: p.lng, at: p.at, travel: p.travel, location: p.location, kind: p.kind, via: p.via }));
 const strings = { play: s.play, pause: s.pause, day: s.day(111111, 222222), arrived: s.arrivedIn('{p}'), locale: LOCALES[lang] };
 ---
 <div class="timeline" data-timeline={JSON.stringify(data)} data-strings={JSON.stringify(strings)} data-carto-key={SITE.map.cartoApiKey}>
@@ -26,8 +26,9 @@ const strings = { play: s.play, pause: s.pause, day: s.day(111111, 222222), arri
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import { legPath } from '../lib/legpath';
 
-  type P = { lat: number; lng: number; at: number; travel: string; location: string; kind: string };
+  type P = { lat: number; lng: number; at: number; travel: string; location: string; kind: string; via?: [number, number][] };
   const HOUR = 3600_000;
   const STYLE: Record<string, L.PolylineOptions> = {
     flight: { color: '#121a22', weight: 2.4, dashArray: '0.1 7', lineCap: 'round', opacity: 0.9 },
@@ -93,7 +94,7 @@ const strings = { play: s.play, pause: s.pause, day: s.day(111111, 222222), arri
         const a: [number, number] = [reached[i - 1].lat, reached[i - 1].lng];
         const b: [number, number] = [reached[i].lat, reached[i].lng];
         const mode = reached[i].travel;
-        L.polyline(mode === 'flight' ? arc(a, b) : [a, b], mode === 'flight' ? STYLE.flight : mode === 'boat' ? STYLE.boat : STYLE.ground).addTo(layer);
+        L.polyline(mode === 'flight' ? arc(a, b) : legPath(a, b, reached[i].via), mode === 'flight' ? STYLE.flight : mode === 'boat' ? STYLE.boat : STYLE.ground).addTo(layer);
       }
       reached.forEach((p, i) => {
         const last = i === reached.length - 1;
