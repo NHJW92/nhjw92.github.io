@@ -6,14 +6,14 @@
 // so the paper always has a multiple of 4 pages, as a printer needs.
 
 type Pic = { ref: string; src: string; w: number; h: number; caption: string; story?: string };
-type Story = { title: string; kicker: string; standfirst: string; byline: string; cover?: Pic; photos: Pic[]; album: Pic[] };
+type Story = { title: string; kicker: string; standfirst: string; byline: string; placements?: { ref: string; text: string; position: 'before' | 'after' }[]; cover?: Pic; photos: Pic[]; album: Pic[] };
 type Data = { monthLabel: string; edition: number; stories: Story[] };
 
 type Token = { t?: string; br?: boolean; path: Element[] };
 type Item =
   | { type: 'text'; el: Element; tokens: Token[]; start: number; lead: boolean }
   | { type: 'block'; el: Element }
-  | { type: 'fig'; pic: Pic };
+  | { type: 'fig'; pic: Pic; keepOrder?: boolean };
 
 const MM = 96 / 25.4;
 const COLS = 4;
@@ -84,7 +84,6 @@ export async function layoutNewspaper() {
     const segmenter = new Intl.Segmenter('nl', { granularity: 'sentence' });
     const first = segmenter.segment(text)[Symbol.iterator]().next().value?.segment ?? text;
     const end = first.trimEnd().length;
-    const next = first.length;
     const strong = document.createElement('strong');
     const boldElements = new Map<Element, Element>();
     const boldPath = (path: Element[]) => [strong, ...path.map((el) => {
@@ -94,17 +93,12 @@ export async function layoutNewspaper() {
     })];
     const result: Token[] = [];
     let offset = 0;
-    let separated = false;
     for (const tok of tokens) {
       const value = tok.br ? '\n' : tok.t ?? '';
       const stop = offset + value.length;
       const before = value.slice(0, Math.max(0, end - offset));
       if (before) result.push(tok.br ? tok : { t: before, path: boldPath(tok.path) });
-      if (!separated && stop >= end && end < text.length) {
-        result.push({ br: true, path: [] });
-        separated = true;
-      }
-      const after = value.slice(Math.max(0, next - offset));
+      const after = value.slice(Math.max(0, end - offset));
       if (after) result.push(tok.br ? tok : { t: after, path: tok.path });
       offset = stop;
     }
@@ -171,9 +165,19 @@ export async function layoutNewspaper() {
     }
     // Spread the story's photos through the text, between paragraphs.
     const textIdx = items.map((it, k) => (it.type === 'text' ? k : -1)).filter((k) => k >= 0);
-    const n = story.photos.length;
-    const at = story.photos.map((_, j) => textIdx[Math.min(textIdx.length - 1, Math.floor(((j + 1) * textIdx.length) / (n + 1)))]);
-    for (let j = n - 1; j >= 0; j--) items.splice(at[j] + 1, 0, { type: 'fig', pic: story.photos[j] });
+    const placements = story.placements ?? [];
+    const photos = story.photos.filter((pic) => !placements.some((placement) => placement.ref === pic.ref));
+    const n = photos.length;
+    const at = photos.map((_, j) => textIdx[Math.min(textIdx.length - 1, Math.floor(((j + 1) * textIdx.length) / (n + 1)))]);
+    for (let j = n - 1; j >= 0; j--) items.splice(at[j] + 1, 0, { type: 'fig', pic: photos[j] });
+    for (const placement of placements) {
+      const pinned = story.photos.find((pic) => pic.ref === placement.ref);
+      if (!pinned) continue;
+      const marker = placement.text.toLocaleLowerCase('nl');
+      const index = items.findIndex((it) => it.type === 'text' && (it.el.textContent ?? '').toLocaleLowerCase('nl').includes(marker));
+      const at = index < 0 ? items.length : index + (placement.position === 'after' ? 1 : 0);
+      items.splice(at, 0, { type: 'fig', pic: pinned, keepOrder: true });
+    }
     return items;
   };
 
@@ -211,6 +215,7 @@ export async function layoutNewspaper() {
           col.appendChild(node);
           if (fits() || col.children.length === 1) { queue.shift(); continue; }
           node.remove();
+          if (it.keepOrder) break;
           deferred.push(queue.shift()!); // keep the text going, photo goes to the next column
           continue;
         }

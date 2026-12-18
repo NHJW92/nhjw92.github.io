@@ -22,6 +22,7 @@ import { routeKm } from '../../lib/journey';
 import { crossword, hashSeed, letters, wordSearch, type ClueIn } from '../../lib/puzzles';
 import { SITE } from '../../site.config';
 import statsYaml from '../../data/stats.yml?raw';
+import printSummariesYaml from '../../data/print-summaries.yml?raw';
 
 export async function getStaticPaths() {
   const posts = (await getPosts('nl')).filter((p) => !p.data.draft);
@@ -36,6 +37,7 @@ const { month } = Astro.props;
 const configFiles = import.meta.glob('/src/data/print/*.yml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const rawConfig = configFiles[`/src/data/print/${month}.yml`];
 const cfg = (rawConfig ? parse(rawConfig) : {}) ?? {};
+const printSummaries = (parse(printSummariesYaml) ?? {}) as Record<string, string>;
 const edition: number = cfg.edition ?? Astro.props.edition;
 const photosPerStory: number = cfg.photosPerStory ?? 3;
 
@@ -91,7 +93,15 @@ const stories = await Promise.all(
   posts.map(async (p) => {
     const { Content } = await render(p.entry);
     const gallery = p.data.gallery.filter((g) => !reserved.has(g.image.trim()) && g.image.trim() !== p.data.cover?.trim());
-    const inline = spread(gallery, photosPerStory);
+    const placements = p.id === '2026-11-11-first-days-in-canggu' ? [
+      { ref: '/uploads/img4877.jpeg', text: 'We hadden ook een chauffeur geregeld', position: 'before' as const },
+      { ref: '/uploads/img7172.jpeg', text: 'nog steeds net zo lekker als toen', position: 'after' as const },
+    ] : [];
+    const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));
+    const inline = [
+      ...spread(gallery.filter((g) => !pinned.includes(g)), Math.max(0, photosPerStory - pinned.length)),
+      ...pinned,
+    ];
     const rest = gallery.filter((g) => !inline.includes(g));
     return {
       id: p.id,
@@ -100,8 +110,9 @@ const stories = await Promise.all(
       json: {
         title: p.data.title.trim(),
         kicker: `${p.data.location.trim()} · ${fmt(p.data.date)}`,
-        standfirst: p.data.summary?.trim() ?? '',
+        standfirst: printSummaries[p.id]?.trim() || p.data.summary?.trim() || '',
         byline: p.data.author ? `Geschreven door ${p.data.author.trim()}` : 'Geschreven door Babet & Niels',
+        placements,
         cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, p.data.coverAlt ?? '', PX.cover),
         photos: (await Promise.all(inline.map((g) => printPhoto(g.image, g.caption ?? '', PX.inline)))).filter(Boolean),
         album: (await Promise.all(rest.map((g) => printPhoto(g.image, g.caption ?? '', PX.album, p.data.title.trim())))).filter(Boolean),
