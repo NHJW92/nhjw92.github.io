@@ -109,6 +109,9 @@ const stories = await Promise.all(
       { ref: 'cf:d07ee0d9-52e6-4ea0-8ec6-fe79c5a20200@2880x3840', text: 'Daarna hadden we een cooking class geboekt', position: 'before' as const },
       { ref: 'cf:1a7b70a0-a720-47fe-ec9e-4aed20144600@2880x3840', text: 'Daarna hadden we een cooking class geboekt', position: 'before' as const },
       { ref: 'cf:2b1d9a3f-e75d-4aa9-c029-36a853b21000@3008x1688', text: 'top 3 van dingen die we gedaan hebben op Bali', position: 'after' as const },
+    ] : p.id === '2026-11-27-scuba-engineers' ? [
+      { ref: 'cf:27a827fa-4c21-4dd6-9768-2c6a25022b00@3840x2880', text: 'De volgende drie dagen zagen er ongeveer hetzelfde uit', position: 'before' as const },
+      { ref: 'cf:b09fea0a-215e-4460-1633-6c5c9d399600@3840x2880', text: 'De volgende drie dagen zagen er ongeveer hetzelfde uit', position: 'before' as const },
     ] : [];
     const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));
     const inline = [
@@ -136,6 +139,14 @@ const stories = await Promise.all(
       }
     }
     const rest = gallery.filter((g) => !inline.includes(g));
+    if (p.id === '2026-11-27-scuba-engineers') {
+      const leg = rest.findIndex((g) => g.image.trim() === 'cf:0966cd09-8d41-4dd6-9768-2c6a25022b00@2880x3840');
+      const moon = rest.findIndex((g) => g.image.trim() === 'cf:caa76a0f-768f-46b6-9d8d-2b279a0c3e00@2880x3840');
+      if (leg >= 0 && moon >= 0) {
+        rest[leg] = rest[moon];
+        rest.splice(moon, 1);
+      }
+    }
     return {
       id: p.id,
       Content,
