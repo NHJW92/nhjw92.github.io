@@ -94,6 +94,7 @@ const stories = await Promise.all(
     const { Content } = await render(p.entry);
     const omitted = p.id === '2026-11-27-scuba-engineers' ? new Set([
       'cf:8441d90e-ef3d-4fea-3484-4038b4376200@3840x2880',
+      'cf:f05077dc-82ad-4943-d520-2fcf93ab4f00@1179x2556',
       'cf:0966cd09-8d41-4dd6-9768-2c6a25022b00@2880x3840',
     ]) : new Set<string>();
     const gallery = p.data.gallery.filter((g) => !reserved.has(g.image.trim()) && g.image.trim() !== p.data.cover?.trim() && !omitted.has(g.image.trim()));
@@ -117,7 +118,8 @@ const stories = await Promise.all(
       { ref: 'cf:e39fd7f8-d4cd-4731-ec9e-b2d7f2e6c600@2316x3088', text: 'We hadden de dure, grote boot genomen', position: 'before' as const },
     ] : p.id === '2026-11-27-scuba-engineers' ? [
       { ref: 'cf:150d8f44-d6bb-43d1-e84d-07999fe6df00@3840x2880', text: 'in iemands mond proberen te gieten', position: 'after' as const },
-      { ref: 'cf:caa76a0f-768f-46b6-9d8d-2b279a0c3e00@2880x3840', text: 'pizza in ons hostel', position: 'after' as const },
+      { ref: 'cf:a5c3e99d-e074-49ed-e077-ffab8b810f00@2880x3840', text: 'pizza in ons hostel', position: 'after' as const, group: 'maan-duikstek' },
+      { ref: 'cf:caa76a0f-768f-46b6-9d8d-2b279a0c3e00@2880x3840', text: 'pizza in ons hostel', position: 'after' as const, group: 'maan-duikstek' },
       { ref: 'cf:27a827fa-4c21-4dd6-9768-2c6a25022b00@3840x2880', text: 'vrijheid te hebben bij toekomstige duiken', position: 'after' as const, group: 'schildpad' },
       { ref: 'cf:b09fea0a-215e-4460-1633-6c5c9d399600@3840x2880', text: 'vrijheid te hebben bij toekomstige duiken', position: 'after' as const, group: 'schildpad' },
     ] : [];
@@ -147,15 +149,7 @@ const stories = await Promise.all(
       }
     }
     const rest = gallery.filter((g) => !inline.includes(g));
-    if (p.id === '2026-11-27-scuba-engineers') {
-      const logbook = rest.findIndex((g) => g.image.trim() === 'cf:f05077dc-82ad-4943-d520-2fcf93ab4f00@1179x2556');
-      const diveTrip = rest.findIndex((g) => g.image.trim() === 'cf:a5c3e99d-e074-49ed-e077-ffab8b810f00@2880x3840');
-      if (logbook >= 0 && diveTrip >= 0) {
-        rest[logbook] = rest[diveTrip];
-        rest.splice(diveTrip, 1);
-      }
 
-    }
     return {
       id: p.id,
       Content,
