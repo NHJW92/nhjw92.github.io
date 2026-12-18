@@ -14,7 +14,6 @@ captions:
   - Schildkrötenfoto
   - "POV: beim Fotografieren der Schildkröte"
   - Babets Bein nach dem Sturz, aktueller Stand
-  - Roter Mond
 sourceLang: en
 sourceHash: 1e6f1091fce7b651
 translatedBy: editorial translation

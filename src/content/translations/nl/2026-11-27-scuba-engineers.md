@@ -14,7 +14,6 @@ captions:
   - Foto van een schildpad
   - "POV: een foto maken van een schildpad"
   - De huidige staat van Babets been na de val
-  - Rode maan
 sourceLang: en
 sourceHash: 1e6f1091fce7b651
 translatedBy: editorial translation

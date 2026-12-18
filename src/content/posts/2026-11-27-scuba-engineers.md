@@ -33,8 +33,6 @@ gallery:
     caption: Pov taking picture of turtle
   - image: cf:0966cd09-8d41-4dd6-9768-2c6a25022b00@2880x3840
     caption: Current state of Babets leg after the fall
-  - image: cf:caa76a0f-768f-46b6-9d8d-2b279a0c3e00@2880x3840
-    caption: Red moon
 draft: false
 ---
 Hello for another story that I will tell you today! Currently we are sitting in our hostel, its called tipsea turtle - and it lives up to its name, drinking a virgin pina colada and a mojito and reflecting on our last few days on gili t. When we arrived on the island we checked in to the hostel and immediately enjoyed the company that hostels bring with them. Its our first hostel that we visit and its a nice change of scenery to also have some other people to connect to. On the first day we met two scottish girls in the pool and due to the two happy hours our hostel has from 12-15 and 17-20 o`clock we got a bit drunk and went on a night out with the hostel. The party was fun but the island is a bit empty due to it being low season and thus so was the club. We also met a girl called Alma at the hostel. Shes from sweden and had quite some interesting party tricks that she would show off. One of them was holding a beer between heer boobs and then tried to pour it into someones mouth. 
