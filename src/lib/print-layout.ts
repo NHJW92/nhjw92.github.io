@@ -6,14 +6,14 @@
 // so the paper always has a multiple of 4 pages, as a printer needs.
 
 type Pic = { ref: string; src: string; w: number; h: number; caption: string; story?: string };
-type Story = { title: string; kicker: string; standfirst: string; byline: string; placements?: { ref: string; text: string; position: 'before' | 'after' }[]; cover?: Pic; photos: Pic[]; album: Pic[] };
+type Story = { title: string; kicker: string; standfirst: string; byline: string; placements?: { ref: string; text: string; position: 'before' | 'after'; group?: string }[]; cover?: Pic; photos: Pic[]; album: Pic[] };
 type Data = { monthLabel: string; edition: number; stories: Story[] };
 
 type Token = { t?: string; br?: boolean; path: Element[] };
 type Item =
   | { type: 'text'; el: Element; tokens: Token[]; start: number; lead: boolean }
   | { type: 'block'; el: Element }
-  | { type: 'fig'; pic: Pic; keepOrder?: boolean };
+  | { type: 'fig'; pic: Pic; keepOrder?: boolean; group?: string };
 
 const MM = 96 / 25.4;
 const COLS = 4;
@@ -176,7 +176,7 @@ export async function layoutNewspaper() {
       const marker = placement.text.toLocaleLowerCase('nl');
       const index = items.findIndex((it) => it.type === 'text' && (it.el.textContent ?? '').toLocaleLowerCase('nl').includes(marker));
       const at = index < 0 ? items.length : index + (placement.position === 'after' ? 1 : 0);
-      items.splice(at, 0, { type: 'fig', pic: pinned, keepOrder: true });
+      items.splice(at, 0, { type: 'fig', pic: pinned, keepOrder: true, group: placement.group });
     }
     return items;
   };
@@ -211,6 +211,17 @@ export async function layoutNewspaper() {
       while (queue.length) {
         const it = queue[0];
         if (it.type === 'fig') {
+          const following = queue[1];
+          if (it.group && following?.type === 'fig' && following.group === it.group) {
+            const first = figure(it.pic, 'inline', colW, 1.34);
+            const second = figure(following.pic, 'inline', colW, 1.34);
+            const hadContent = col.children.length > 0;
+            col.append(first, second);
+            if (fits()) { queue.splice(0, 2); continue; }
+            first.remove();
+            second.remove();
+            if (hadContent) break;
+          }
           const node = figure(it.pic, 'inline', colW, 1.34);
           col.appendChild(node);
           if (fits() || col.children.length === 1) { queue.shift(); continue; }
