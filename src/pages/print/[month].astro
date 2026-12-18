@@ -96,6 +96,8 @@ const stories = await Promise.all(
     const placements = p.id === '2026-11-11-first-days-in-canggu' ? [
       { ref: '/uploads/img4877.jpeg', text: 'De tweede vlucht was een stuk zwaarder', position: 'before' as const },
       { ref: '/uploads/img7172.jpeg', text: 'nog steeds net zo lekker als toen', position: 'after' as const },
+    ] : p.id === '2026-11-14-op-naar-tegallalang' ? [
+      { ref: '/uploads/img7234.jpeg', text: 'Vanochtend hebben we onze spullen gepakt', position: 'before' as const },
     ] : [];
     const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));
     const inline = [
@@ -110,6 +112,14 @@ const stories = await Promise.all(
         if (index >= 0) inline[index] = breakfast;
       }
     }
+    if (p.id === '2026-11-14-op-naar-tegallalang') {
+      const fireDance = gallery.find((g) => g.image.trim() === '/uploads/img7256.jpeg');
+      const selfie = gallery.find((g) => g.image.trim() === '/uploads/img7186.jpeg');
+      if (fireDance && selfie && !inline.includes(selfie)) {
+        const index = inline.indexOf(fireDance);
+        if (index >= 0) inline[index] = selfie;
+      }
+    }
     const rest = gallery.filter((g) => !inline.includes(g));
     return {
       id: p.id,
@@ -122,7 +132,9 @@ const stories = await Promise.all(
         byline: p.data.author ? `Geschreven door ${p.data.author.trim()}` : 'Geschreven door Babet & Niels',
         placements,
         cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, p.data.coverAlt ?? '', PX.cover),
-        photos: (await Promise.all(inline.map((g) => printPhoto(g.image, g.caption ?? '', PX.inline)))).filter(Boolean),
+        photos: (await Promise.all(inline.map((g) => printPhoto(g.image,
+          p.id === '2026-11-14-op-naar-tegallalang' && g.image.trim() === '/uploads/img7186.jpeg'
+            ? 'coole selfie met vuurdans danser' : g.caption ?? '', PX.inline)))).filter(Boolean),
         album: (await Promise.all(rest.map((g) => printPhoto(g.image, g.caption ?? '', PX.album, p.data.title.trim())))).filter(Boolean),
       },
     };
