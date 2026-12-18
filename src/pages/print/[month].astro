@@ -102,6 +102,14 @@ const stories = await Promise.all(
       ...spread(gallery.filter((g) => !pinned.includes(g)), Math.max(0, photosPerStory - pinned.length)),
       ...pinned,
     ];
+    if (p.id === '2026-11-11-first-days-in-canggu') {
+      const coffee = gallery.find((g) => g.image.trim() === '/uploads/img4920.jpeg');
+      const breakfast = gallery.find((g) => g.image.trim() === '/uploads/img4883.jpeg');
+      if (coffee && breakfast && !inline.includes(breakfast)) {
+        const index = inline.indexOf(coffee);
+        if (index >= 0) inline[index] = breakfast;
+      }
+    }
     const rest = gallery.filter((g) => !inline.includes(g));
     return {
       id: p.id,
