@@ -94,7 +94,7 @@ const stories = await Promise.all(
     const { Content } = await render(p.entry);
     const gallery = p.data.gallery.filter((g) => !reserved.has(g.image.trim()) && g.image.trim() !== p.data.cover?.trim());
     const placements = p.id === '2026-11-11-first-days-in-canggu' ? [
-      { ref: '/uploads/img4877.jpeg', text: 'We hadden ook een chauffeur geregeld', position: 'before' as const },
+      { ref: '/uploads/img4877.jpeg', text: 'De tweede vlucht was een stuk zwaarder', position: 'before' as const, maxHeightMm: 38 },
       { ref: '/uploads/img7172.jpeg', text: 'nog steeds net zo lekker als toen', position: 'after' as const },
     ] : [];
     const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));

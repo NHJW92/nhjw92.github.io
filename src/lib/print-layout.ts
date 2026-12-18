@@ -6,14 +6,14 @@
 // so the paper always has a multiple of 4 pages, as a printer needs.
 
 type Pic = { ref: string; src: string; w: number; h: number; caption: string; story?: string };
-type Story = { title: string; kicker: string; standfirst: string; byline: string; placements?: { ref: string; text: string; position: 'before' | 'after' }[]; cover?: Pic; photos: Pic[]; album: Pic[] };
+type Story = { title: string; kicker: string; standfirst: string; byline: string; placements?: { ref: string; text: string; position: 'before' | 'after'; maxHeightMm?: number }[]; cover?: Pic; photos: Pic[]; album: Pic[] };
 type Data = { monthLabel: string; edition: number; stories: Story[] };
 
 type Token = { t?: string; br?: boolean; path: Element[] };
 type Item =
   | { type: 'text'; el: Element; tokens: Token[]; start: number; lead: boolean }
   | { type: 'block'; el: Element }
-  | { type: 'fig'; pic: Pic; keepOrder?: boolean };
+  | { type: 'fig'; pic: Pic; keepOrder?: boolean; maxHeightMm?: number };
 
 const MM = 96 / 25.4;
 const COLS = 4;
@@ -127,13 +127,13 @@ export async function layoutNewspaper() {
     return p;
   };
 
-  const figure = (pic: Pic, cls: string, width: number, maxRatio: number) => {
+  const figure = (pic: Pic, cls: string, width: number, maxRatio: number, maxHeightMm?: number) => {
     const f = document.createElement('figure');
     f.className = cls;
     const img = document.createElement('img');
     img.src = pic.src;
     img.alt = '';
-    img.style.height = `${(width * Math.min(pic.h / pic.w, maxRatio)).toFixed(1)}px`;
+    img.style.height = `${Math.min(width * Math.min(pic.h / pic.w, maxRatio), maxHeightMm ? maxHeightMm * MM : Infinity).toFixed(1)}px`;
     f.appendChild(img);
     if (pic.caption) {
       const c = document.createElement('figcaption');
@@ -176,7 +176,7 @@ export async function layoutNewspaper() {
       const marker = placement.text.toLocaleLowerCase('nl');
       const index = items.findIndex((it) => it.type === 'text' && (it.el.textContent ?? '').toLocaleLowerCase('nl').includes(marker));
       const at = index < 0 ? items.length : index + (placement.position === 'after' ? 1 : 0);
-      items.splice(at, 0, { type: 'fig', pic: pinned, keepOrder: true });
+      items.splice(at, 0, { type: 'fig', pic: pinned, keepOrder: true, maxHeightMm: placement.maxHeightMm });
     }
     return items;
   };
@@ -202,7 +202,7 @@ export async function layoutNewspaper() {
       // Photos that didn't fit at the bottom of the previous column go on top here.
       while (deferred.length) {
         const it = deferred[0] as Extract<Item, { type: 'fig' }>;
-        const node = figure(it.pic, 'inline', colW, 1.34);
+        const node = figure(it.pic, 'inline', colW, 1.34, it.maxHeightMm);
         col.appendChild(node);
         if (!fits() && col.children.length > 1) { node.remove(); break; }
         deferred.shift();
@@ -211,7 +211,7 @@ export async function layoutNewspaper() {
       while (queue.length) {
         const it = queue[0];
         if (it.type === 'fig') {
-          const node = figure(it.pic, 'inline', colW, 1.34);
+          const node = figure(it.pic, 'inline', colW, 1.34, it.maxHeightMm);
           col.appendChild(node);
           if (fits() || col.children.length === 1) { queue.shift(); continue; }
           node.remove();
