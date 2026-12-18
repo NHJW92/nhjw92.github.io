@@ -77,6 +77,40 @@ export async function layoutNewspaper() {
     return out;
   };
 
+  // Emphasise the complete opening sentence before measuring the columns.
+  const emphasizeOpening = (tokens: Token[]): Token[] => {
+    const text = tokens.map((tok) => tok.br ? '\n' : tok.t ?? '').join('');
+    if (!text.trim()) return tokens;
+    const segmenter = new Intl.Segmenter('nl', { granularity: 'sentence' });
+    const first = segmenter.segment(text)[Symbol.iterator]().next().value?.segment ?? text;
+    const end = first.trimEnd().length;
+    const next = first.length;
+    const strong = document.createElement('strong');
+    const boldElements = new Map<Element, Element>();
+    const boldPath = (path: Element[]) => [strong, ...path.map((el) => {
+      let copy = boldElements.get(el);
+      if (!copy) { copy = el.cloneNode(false) as Element; boldElements.set(el, copy); }
+      return copy;
+    })];
+    const result: Token[] = [];
+    let offset = 0;
+    let separated = false;
+    for (const tok of tokens) {
+      const value = tok.br ? '\n' : tok.t ?? '';
+      const stop = offset + value.length;
+      const before = value.slice(0, Math.max(0, end - offset));
+      if (before) result.push(tok.br ? tok : { t: before, path: boldPath(tok.path) });
+      if (!separated && stop >= end && end < text.length) {
+        result.push({ br: true, path: [] });
+        separated = true;
+      }
+      const after = value.slice(Math.max(0, next - offset));
+      if (after) result.push(tok.br ? tok : { t: after, path: tok.path });
+      offset = stop;
+    }
+    return result;
+  };
+
   const build = (it: Extract<Item, { type: 'text' }>, s: number, e: number) => {
     const p = document.createElement(it.el.tagName);
     if (it.lead && s === 0) p.className = 'lead';
@@ -124,7 +158,8 @@ export async function layoutNewspaper() {
     let firstText = true;
     for (const el of blocks) {
       if (el.tagName === 'P' && !el.querySelector('img')) {
-        items.push({ type: 'text', el, tokens: tokenize(el), start: 0, lead: firstText });
+        const tokens = tokenize(el);
+        items.push({ type: 'text', el, tokens: firstText ? emphasizeOpening(tokens) : tokens, start: 0, lead: firstText });
         firstText = false;
       } else if (el.tagName === 'P' && el.querySelector('img')) {
         // A photo inside the story text: show it like the other inline photos.

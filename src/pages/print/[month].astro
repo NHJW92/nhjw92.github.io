@@ -101,7 +101,7 @@ const stories = await Promise.all(
         title: p.data.title.trim(),
         kicker: `${p.data.location.trim()} · ${fmt(p.data.date)}`,
         standfirst: p.data.summary?.trim() ?? '',
-        byline: p.data.author ? `Door ${p.data.author.trim()}` : 'Door Babet & Niels',
+        byline: p.data.author ? `Geschreven door ${p.data.author.trim()}` : 'Geschreven door Babet & Niels',
         cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, p.data.coverAlt ?? '', PX.cover),
         photos: (await Promise.all(inline.map((g) => printPhoto(g.image, g.caption ?? '', PX.inline)))).filter(Boolean),
         album: (await Promise.all(rest.map((g) => printPhoto(g.image, g.caption ?? '', PX.album, p.data.title.trim())))).filter(Boolean),
@@ -467,7 +467,7 @@ const data = { monthLabel, edition, stories: stories.map((s) => s.json) };
   .col { position: absolute; display: flow-root; }
   .col p, .col li { font: 11pt/1.45 var(--serif); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
   .col p { margin: 0 0 2.2mm; }
-  .col p.lead::first-line { font-weight: 700; }
+  .col p.lead strong { font-weight: 700; }
   .col p.lead::first-letter { float: left; font: 900 46pt/0.78 var(--head); font-stretch: 75%; padding: 1.4mm 1.8mm 0 0; color: var(--red); }
   .col h2, .col h3, .col h4 { font: 800 15pt/1.15 var(--head); font-stretch: 80%; margin: 3mm 0 1.5mm; }
   .col blockquote { margin: 2mm 0; padding-left: 3mm; border-left: 0.8mm solid var(--red); font-style: italic; }
