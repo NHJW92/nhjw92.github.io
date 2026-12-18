@@ -160,7 +160,10 @@ const stories = await Promise.all(
         standfirst: printSummaries[p.id]?.trim() || p.data.summary?.trim() || '',
         byline: p.data.author ? `Geschreven door ${p.data.author.trim()}` : 'Geschreven door Babet & Niels',
         placements,
-        cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, p.data.coverAlt ?? '', PX.cover),
+        cover: reserved.has(p.data.cover?.trim() ?? '') ? undefined : await printPhoto(p.data.cover, ({
+          '2026-11-27-scuba-engineers': 'Onze open water-duikcursus op Gili Trawangan',
+          '2026-11-20-jungle-vibes': 'Genieten van het uitzicht in de jungle van Tegallalang',
+        } as Record<string, string>)[p.id] ?? p.data.coverAlt ?? '', PX.cover),
         photos: (await Promise.all(inline.map((g) => printPhoto(g.image,
           p.id === '2026-11-14-op-naar-tegallalang' && g.image.trim() === '/uploads/img7186.jpeg'
             ? 'coole selfie met vuurdans danser' : g.caption ?? '', PX.inline)))).filter(Boolean),
