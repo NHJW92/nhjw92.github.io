@@ -143,6 +143,12 @@ const stories = await Promise.all(
     }
     const rest = gallery.filter((g) => !inline.includes(g));
     if (p.id === '2026-11-27-scuba-engineers') {
+      const logbook = rest.findIndex((g) => g.image.trim() === 'cf:f05077dc-82ad-4943-d520-2fcf93ab4f00@1179x2556');
+      const diveTrip = rest.findIndex((g) => g.image.trim() === 'cf:a5c3e99d-e074-49ed-e077-ffab8b810f00@2880x3840');
+      if (logbook >= 0 && diveTrip >= 0) {
+        rest[logbook] = rest[diveTrip];
+        rest.splice(diveTrip, 1);
+      }
       const leg = rest.findIndex((g) => g.image.trim() === 'cf:0966cd09-8d41-4dd6-9768-2c6a25022b00@2880x3840');
       const moon = rest.findIndex((g) => g.image.trim() === 'cf:caa76a0f-768f-46b6-9d8d-2b279a0c3e00@2880x3840');
       if (leg >= 0 && moon >= 0) {
