@@ -105,6 +105,10 @@ const stories = await Promise.all(
       { ref: 'cf:645405b4-526f-4560-9b5e-65f81ab56200@2880x3840', text: 'De volgende dag hadden we een e-biketour', position: 'before' as const },
       { ref: 'cf:ddd421a1-4d9e-42cc-6f6a-52fa6a1dd700@2880x3840', text: 'We hebben uiteindelijk 5 uur geslapen', position: 'before' as const },
       { ref: 'cf:d50601b6-5d24-4dc6-43a9-7d8ef3ffde00@2880x3840', text: 'We hebben uiteindelijk 5 uur geslapen', position: 'before' as const },
+    ] : p.id === '2026-11-26-laatste-dagen-op-bali' ? [
+      { ref: 'cf:d07ee0d9-52e6-4ea0-8ec6-fe79c5a20200@2880x3840', text: 'Daarna hadden we een cooking class geboekt', position: 'before' as const },
+      { ref: 'cf:1a7b70a0-a720-47fe-ec9e-4aed20144600@2880x3840', text: 'Daarna hadden we een cooking class geboekt', position: 'before' as const },
+      { ref: 'cf:2b1d9a3f-e75d-4aa9-c029-36a853b21000@3008x1688', text: 'top 3 van dingen die we gedaan hebben op Bali', position: 'after' as const },
     ] : [];
     const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));
     const inline = [
