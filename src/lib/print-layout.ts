@@ -363,6 +363,12 @@ export async function layoutNewspaper() {
 
   // ── Photos for the album pages ──
   const albumPics = data.stories.flatMap((s) => s.album);
+  const coffeeIndex = albumPics.findIndex((pic) => pic.ref === '/uploads/img4920.jpeg');
+  const hammockIndex = albumPics.findIndex((pic) => pic.ref === '/uploads/img7264.jpeg');
+  if (coffeeIndex >= 0 && hammockIndex >= 0) {
+    albumPics[coffeeIndex] = albumPics[hammockIndex];
+    albumPics.splice(hammockIndex, 1);
+  }
   const justified = (pics: Pic[], top: number, bottom: number, target: HTMLElement) => {
     // Rows of photos at their own proportions, scaled to fill the page width exactly.
     const capH = 9 * MM;
