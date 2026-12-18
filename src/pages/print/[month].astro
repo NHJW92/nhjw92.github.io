@@ -113,8 +113,8 @@ const stories = await Promise.all(
       { ref: 'cf:e39fd7f8-d4cd-4731-ec9e-b2d7f2e6c600@2316x3088', text: 'We hadden de dure, grote boot genomen', position: 'before' as const },
     ] : p.id === '2026-11-27-scuba-engineers' ? [
       { ref: 'cf:150d8f44-d6bb-43d1-e84d-07999fe6df00@3840x2880', text: 'in iemands mond proberen te gieten', position: 'after' as const },
-      { ref: 'cf:27a827fa-4c21-4dd6-9768-2c6a25022b00@3840x2880', text: 'De volgende drie dagen zagen er ongeveer hetzelfde uit', position: 'before' as const },
-      { ref: 'cf:b09fea0a-215e-4460-1633-6c5c9d399600@3840x2880', text: 'vrijheid te hebben bij toekomstige duiken', position: 'after' as const },
+      { ref: 'cf:27a827fa-4c21-4dd6-9768-2c6a25022b00@3840x2880', text: 'vrijheid te hebben bij toekomstige duiken', position: 'after' as const, group: 'schildpad' },
+      { ref: 'cf:b09fea0a-215e-4460-1633-6c5c9d399600@3840x2880', text: 'vrijheid te hebben bij toekomstige duiken', position: 'after' as const, group: 'schildpad' },
     ] : [];
     const pinned = gallery.filter((g) => placements.some((placement) => placement.ref === g.image.trim()));
     const inline = [
