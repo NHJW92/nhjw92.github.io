@@ -207,7 +207,8 @@ const data = { monthLabel, edition, stories: stories.map((s) => s.json) };
         <p class="motto">De maandkrant van Babet &amp; Niels</p>
         {frontHeadline && (
           <div class="splash">
-            <p class="streamer"><span>{posts[frontStoryIndex]?.data.title}</span> Lees verder op pagina <span class="pg-ref" data-story={frontStoryIndex}></span></p>
+            <p class="streamer-intro">Deze maand onder andere te lezen in deze krant</p>
+            <p class="streamer"><span>{posts[frontStoryIndex]?.data.title}</span> → verder te lezen op pagina <span class="pg-ref" data-story={frontStoryIndex}></span></p>
             <h2 class="splash-head">{frontHeadline}</h2>
             {frontTeaser && <p class="splash-teaser">{frontTeaser}</p>}
           </div>
@@ -438,6 +439,7 @@ const data = { monthLabel, edition, stories: stories.map((s) => s.json) };
   }
   .motto { margin: 0 0 4mm; padding: 1.6mm 0; text-align: center; background: var(--navy); color: #fff; font: 800 12pt var(--head); font-stretch: 80%; letter-spacing: 0.2em; text-transform: uppercase; }
   .splash { margin-bottom: 3mm; }
+  .streamer-intro { margin: 0 0 1.5mm; font: 700 9pt var(--label); }
   .streamer { margin: 0 0 2mm; font: 700 10pt var(--label); text-transform: uppercase; letter-spacing: 0.04em; }
   .streamer span:first-child { background: var(--red); color: #fff; padding: 1mm 2.5mm; margin-right: 2mm; }
   .splash-head { margin: 0; text-wrap: balance; font: 900 62pt/0.9 var(--head); font-stretch: 68%; letter-spacing: -0.01em; }
