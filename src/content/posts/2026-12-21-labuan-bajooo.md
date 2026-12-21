@@ -1,0 +1,17 @@
+---
+author: Niels
+title: Labuan Bajooo
+date: 2026-12-21
+lang: nl
+location: Labuan bajo
+lat: -8.496
+lng: 119.8877
+travel: boat
+island: Flores
+draft: true
+---
+Labuan bajo is a city on the west most part of Flores and it thrives on the tourism that comes with komodo national park. When we arrived we got a taxi, checked in to our villa and showered which was amazing as we had no good way to shower on the boat. Those 4 days on the boat were a really simple life with little ammenities so we thought lets get together with the group and see if we can book a villa for the 4 nights we were going to stay there. With the 5 of us we paid about 18€ a night per person for a 3 bedroom 3,5 bathroom villa with our own pool and large living room and it felt really strange arriving there after living on a boat for four days. The first evening we went to the restaurant next door and just chilled at the house, watching netflix on the big flatscreen and enjoyed the luxuries that were now available to us. The boat crew said that there would be a party that night so we had a few beers while chilling at home and then went out to warung brother. Here we met Dedi, the main guy from the boat crew, who told us that the rest of the crew is not coming. There were also none of the other backpackers that were on the boat and we just played some cards with Dedi until it was time to go to a club in hopes there would be more people there because frankly the place was dead. Unfortunately it was low season here and the club was also empty and we spend an hour or so there alone before going home for the night. We did have a good time with Dedi though, he is a legend! 
+
+The next day we set out to rent some scooters, get the laundry done and also go to a dive shop to buy a diving trip to komodo national park. We booked 3 dives for the next day with the main goal of finding some mantas. After a slow start to the day, also travelling in a group of 5 and all of the organisational stuff we did that day, we left the dive shop at 4pm with all of our equipment checked but with our plan to scooter to a waterfall falling apart. It would take an hour to get there and it would get dark soon after arriving so we discarded that idea and went home for the day to chill. 
+
+We got up early the next day to be in time for diving at 8am in the diveshop where we got a nice breakfast and then headed to the boat. The sail to the first dive took about an hour, we got to know the crew and had a briefing on the first divesite which was one with little current to get to know each other underwater and give the rusty divers a chill way to get back into it. On this first dive we already could tell that komodo was on another level in terms of life underwater, we saw black tip reefsharks, green turtles, leaf scorpionfish and so many more types that I cannot identify but it looked amazing. The second dive we went to a divesite calles mawan, there is a lot of current here and the divesite is called the cleaning station for mantas. The mantas cant clean themselves effetively and use smal fish to eat away at them until they are clean. They also like big currents because that brings food to them. It took only 5 minutes into the dive to see the first and then we just held on to the rock on the oceanfloor to enjoy the show. We saw giant mantas with white and black bellies that were swimming around us. They look really majestic gliding weightless through the water with their big bodies. We saw maybe 15 mantas and some blacktip reefsharks as well.
