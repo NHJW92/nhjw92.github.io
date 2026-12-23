@@ -1,7 +1,7 @@
 ---
 author: Niels
 title: Labuan Bajooo
-date: 2026-12-21
+date: 2026-12-11
 lang: nl
 location: Labuan bajo
 lat: -8.496
