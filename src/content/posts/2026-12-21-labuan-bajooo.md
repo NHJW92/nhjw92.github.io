@@ -9,6 +9,33 @@ lng: 119.8877
 travel: boat
 island: Flores
 draft: true
+gallery:
+  - image: cf:7bf4b20d-7c09-48d7-2b87-367d5cde8f00@3840x2160
+    caption: Black belly manta
+  - image: cf:1dc985b5-4f2f-4099-893c-3f1ccc602b00@1536x2048
+    caption: Uitzicht op de baai van labuan baaio
+  - image: cf:ce6b40a3-2c4e-408f-5046-f55d6eb2d600@1536x2048
+    caption: Onze villa
+  - image: cf:ec103945-a8b3-4e34-a924-c78b5c8e7e00@1536x2048
+    caption: Villa impressie nr 2
+  - image: cf:57dbf42f-b918-4e7b-9d9a-d42e0606ab00@1536x2048
+    caption: Dedi de boot papa en een random kat
+  - image: cf:8e97f1b4-c914-46c1-a76a-a2a6738c8100@1536x2048
+    caption: Duiken in komodo national park
+  - image: cf:4a88fa44-3b64-4534-8779-fefc5aabbd00@1536x2048
+    caption: Niels aan het uitleggen
+  - image: cf:1dc81bfb-1928-4f2b-7360-9cedbea33d00@3840x2160
+    caption: White belly manta
+  - image: cf:5005ff31-5524-49ae-17ea-7d160d5f8700@3840x2160
+    caption: Black tip reefshark
+  - image: cf:619b4781-c2cc-44dd-e505-5233ecc7b300@1536x2048
+    caption: Onderweg naar een waterval
+  - image: cf:4b4062e3-7517-4854-3d4d-90cb0e3b2400@1536x2048
+    caption: Andere kant van onderweg naar een waterval
+  - image: cf:55a6a267-2b17-4a00-6f2c-419b3783e700@1536x2048
+    caption: Waterval infinity pool
+  - image: cf:3011a9fc-08aa-4528-b8de-150f4f73c700@1536x2048
+    caption: Propeller vliegtuig
 ---
 Labuan bajo is a city on the west most part of Flores and it thrives on the tourism that comes with komodo national park. When we arrived we got a taxi, checked in to our villa and showered which was amazing as we had no good way to shower on the boat. Those 4 days on the boat were a really simple life with little ammenities so we thought lets get together with the group and see if we can book a villa for the 4 nights we were going to stay there. With the 5 of us we paid about 18€ a night per person for a 3 bedroom 3,5 bathroom villa with our own pool and large living room and it felt really strange arriving there after living on a boat for four days. The first evening we went to the restaurant next door and just chilled at the house, watching netflix on the big flatscreen and enjoyed the luxuries that were now available to us. The boat crew said that there would be a party that night so we had a few beers while chilling at home and then went out to warung brother. Here we met Dedi, the main guy from the boat crew, who told us that the rest of the crew is not coming. There were also none of the other backpackers that were on the boat and we just played some cards with Dedi until it was time to go to a club in hopes there would be more people there because frankly the place was dead. Unfortunately it was low season here and the club was also empty and we spend an hour or so there alone before going home for the night. We did have a good time with Dedi though, he is a legend! 
 
