@@ -11,6 +11,40 @@ island: Island
 draft: true
 cover: cf:495f03b2-78cb-42da-2714-35aa86fe4200@2880x3840
 coverAlt: Lekker op het strand chillen
+gallery:
+  - image: cf:0ac661d4-498a-4293-39c9-6497416e9f00@2880x3840
+    caption: Eerste surf sessie gehad
+  - image: cf:b9ff093d-5892-43d7-cbea-3f4e14b1be00@2730x1536
+    caption: Selfie voor onze surfinstructeur
+  - image: cf:b0e52f26-32e7-4a41-ee9f-80c3db370600@2880x3840
+    caption: Niels die nog uitlegt welke plekken het hardste verbranden tijdens het
+      surfen, helaas waren we alsnog verbrand
+  - image: cf:7c322368-7ee6-4161-f09d-5c840b4b4b00@1536x2048
+    caption: Surfer boy Niels met z’n mooie legging
+  - image: cf:522ce277-551b-42ee-daa7-f76253a5fa00@2880x3840
+    caption: Pizza date
+  - image: cf:5ae43ee4-d665-4f36-8e45-3b32d844c000@1536x2048
+    caption: Surf and skate party
+  - image: cf:e3c7e11b-8b3f-4d76-e441-f8c8bc287400@1536x2048
+    caption: Samen met Maud en Erna
+  - image: cf:d06e7b71-89e1-447b-5dfd-db02b7b53500@2048x1536
+    caption: Mooie zonsondergang
+  - image: cf:330a91b5-5bf8-450f-a857-3c2b5785ab00@1536x2048
+    caption: Blij bij de EHBO
+  - image: cf:b0099557-3c22-461f-7b3c-0552a580a500@2316x3088
+    caption: Lekkere kokosnoot op het strand
+  - image: cf:e3c819b7-0e51-48bb-68c7-c79f85f53c00@3662x2060
+    caption: Laatste avondje met Erna
+  - image: cf:88aff330-aa13-44c1-eae0-75ce7e16f000@2880x3840
+    caption: Blij met z’n theepotje
+  - image: cf:e5efe1ed-24bb-450b-9d4f-76eda8fc0f00@1536x2048
+    caption: Super lekkere rendang
+  - image: cf:4932bfe2-a0da-4c32-a4e6-44e60fc58000@1536x2048
+    caption: Weer een mooie zonsondergang
+  - image: cf:e5409401-bde5-4d41-e283-276f8b3df200@1536x2048
+    caption: Genieten van de zonsondergang
+  - image: cf:ae5034bb-eb74-4f5b-ff67-3f34e8cb5b00@2880x3840
+    caption: Mijn lekkere tepache
 ---
 We zijn aangekomen in Kuta, Lombok! Onze vrienden Erna en Maud sliepen in het hostel Pipes en Niels en ik zijn naar een hotel gegaan, omdat er geen privékamers beschikbaar waren in Pipes. Ons hotel bestond uit vijf kleine hotelappartementjes met een zwembad in het midden, wat zorgde voor een erg knusse sfeer. Hier kunnen we wel een weekje vertoeven! Aangezien we de aankomende week wilden gaan surfen, zijn we na een korte chillsessie in het hotel naar het centrum gegaan om twee rashguards en zinkzonnebrand te kopen. Daarna hadden we weer met Maud en Erna afgesproken om samen te eten. Zij hadden nog een meid uit het hostel meegenomen en zo gingen we met z’n vijven wat eten bij een Italiaans restaurant. We regelden een surfles voor de dag erna en gingen maar op tijd slapen, zodat we goed fit waren.
 
