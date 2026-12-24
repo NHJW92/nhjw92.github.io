@@ -1,13 +1,13 @@
 ---
 author: Babet
-title: "Surf and skate "
+title: Surf and skate
 date: 2026-12-21
 lang: nl
 location: Kuta Lombok
 lat: -8.90039
 lng: 116.29206
 travel: flight
-island: Island
+island: Lombok
 cover: cf:495f03b2-78cb-42da-2714-35aa86fe4200@2880x3840
 coverAlt: Lekker op het strand chillen
 gallery:
@@ -16,7 +16,7 @@ gallery:
       Niels die nog uitlegt welke plekken het hardste verbranden tijdens het
       surfen, helaas waren we alsnog verbrand
   - image: cf:0ac661d4-498a-4293-39c9-6497416e9f00@2880x3840
-    caption: Eerste surf sessie gehad
+    caption: Eerste surfsessie gehad
   - image: cf:b9ff093d-5892-43d7-cbea-3f4e14b1be00@2730x1536
     caption: Selfie voor onze surfinstructeur
   - image: cf:7c322368-7ee6-4161-f09d-5c840b4b4b00@1536x2048
@@ -38,7 +38,7 @@ gallery:
   - image: cf:88aff330-aa13-44c1-eae0-75ce7e16f000@2880x3840
     caption: Blij met z’n theepotje
   - image: cf:e5efe1ed-24bb-450b-9d4f-76eda8fc0f00@1536x2048
-    caption: Super lekkere rendang
+    caption: Superlekkere rendang
   - image: cf:4932bfe2-a0da-4c32-a4e6-44e60fc58000@1536x2048
     caption: Weer een mooie zonsondergang
   - image: cf:e5409401-bde5-4d41-e283-276f8b3df200@1536x2048
@@ -63,6 +63,6 @@ Vrijdag hebben we lekker uitgebrakt samen met Maud bij ons zwembad. We hebben sa
 
 Zaterdag gingen we dus nog samen duiken. We deden twee duiken rondom Pink Beach op Lombok. Tijdens de eerste duik zagen we vijf octopussen, en ook echt grote! Tijdens de tweede duik zagen we een flounderfish en een pipefish. Er was ook nog een Oostenrijkse gast met ons mee. Hij had blijkbaar een veel betere deal gesloten, want hij had voor hetzelfde geld drie duiken geboekt en wij maar twee. Na onze tweede duik moesten we dus wachten totdat hij klaar was met z’n derde duik. Dat was wel even balen, maar zo kon iedereen ook ff een powernap doen op de boot. Onze duikgids had ook echt een hart voor de zeedieren. Tijdens onze duiken nam hij al alle vislijnen mee die hij tegenkwam en toen de Oostenrijker ging duiken, is hij ook nog onder water gegaan om afval op te ruimen! Hij vertelde dat hij al meerdere keren dieren had geholpen die vastzaten in afval van mensen. Ook had hij ooit een dode schildpad gezien die verstrikt was geraakt in vislijnen en daarom neemt hij altijd zoveel mogelijk afval mee. Na het duiken zijn we naar een mooie plek voor de zonsondergang gegaan, hebben we met z’n drieën onze lieve vriendin Anna gebeld, want die was jarig, en zijn we daarna naar een Mexicaans restaurant gegaan, waar we heerlijke nacho’s en taco’s hebben gegeten. We sloten de avond af bij een koekjeszaak, waarna we afscheid moesten nemen van Maud. Zij vloog de volgende dag weer naar Bali en daarna naar huis. Superjammer, maar wat hebben we een leuke tijd samen gehad!
 
-Op zondag, onze laatste volle dag in Kuta, zijn Niels en ik een beetje rond gaan scooteren. We wilden graag langs de kust rijden en dan zelf een beetje uitzoeken bij welke beachbar we wilden gaan zitten. We begonnen bij een uitkijkpunt, waarbij we al twee keer 10k moesten betalen om een pad omhoog te mogen rijden. Toen we eindelijk boven waren, heeft Niels een kokosnoot van 60k besteld (zieke scam) en kwam er een andere vrouw verdrietig naast ons staan, omdat we niks bij haar hadden gehaald. Dit was dus niet helemaal de vibe en we gingen maar weer verder. We kwamen erachter dat er ongeveer bij elk pad een gast stond aan wie je 10k moest betalen om dat pad in te mogen rijden, zogenaamd voor de ‘parkeerkosten’. Maar als je zei dat je niet wilde parkeren, moest je alsnog betalen. Dit vonden wij dus erg irritant en we besloten maar weer naar huis te gaan en aan het einde van de middag de bergen in te scooteren. Dat was een stuk relaxter! We begonnen bij een restaurant, waar we een lekker drankje deden met een supermooi uitzicht. Niels koos voor de huisgemaakte cola en ik voor een tepache. Daarna gingen we door naar een uitkijkpunt voor de zonsondergang. Helaas was het niet echt een goede dag voor de zonsondergang, maar alsnog was het supermooi. We eindigden de dag bij een steakhouse, waar we heerlijke steak hebben gegeten.
+Op zondag, onze laatste volle dag in Kuta, zijn Niels en ik een beetje gaan rondscooteren. We wilden graag langs de kust rijden en dan zelf een beetje uitzoeken bij welke beachbar we wilden gaan zitten. We begonnen bij een uitkijkpunt, waarbij we al twee keer 10k moesten betalen om een pad omhoog te mogen rijden. Toen we eindelijk boven waren, heeft Niels een kokosnoot van 60k besteld (zieke scam) en kwam er een andere vrouw verdrietig naast ons staan, omdat we niks bij haar hadden gehaald. Dit was dus niet helemaal de vibe en we gingen maar weer verder. We kwamen erachter dat er ongeveer bij elk pad een gast stond aan wie je 10k moest betalen om dat pad in te mogen rijden, zogenaamd voor de ‘parkeerkosten’. Maar als je zei dat je niet wilde parkeren, moest je alsnog betalen. Dit vonden wij dus erg irritant en we besloten maar weer naar huis te gaan en aan het einde van de middag de bergen in te scooteren. Dat was een stuk relaxter! We begonnen bij een restaurant, waar we een lekker drankje deden met een supermooi uitzicht. Niels koos voor de huisgemaakte cola en ik voor een tepache. Daarna gingen we door naar een uitkijkpunt voor de zonsondergang. Helaas was het niet echt een goede dag voor de zonsondergang, maar alsnog was het supermooi. We eindigden de dag bij een steakhouse, waar we heerlijke steak hebben gegeten.
 
 Daarna gingen we terug naar het hotel en hebben we onze spullen gepakt, want de volgende dag, vandaag dus, vliegen we naar Kuala Lumpur. Daar verblijven we twee nachten om daarna door te vliegen naar Thailand en ons avontuur daar verder te beleven!

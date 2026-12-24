@@ -1,0 +1,45 @@
+---
+title: Surf and skate
+location: Kuta Lombok
+summary: null
+coverAlt: Chilling on the beach
+captions:
+  - Niels still explaining which spots burn the worst while surfing, sadly we got burned anyway
+  - First surf session done
+  - Selfie for our surf instructor
+  - Surfer boy Niels in his pretty leggings
+  - Pizza date
+  - Surf and skate party
+  - Together with Maud and Erna
+  - Beautiful sunset
+  - Happy at the first aid post
+  - Tasty coconut on the beach
+  - Last evening with Erna
+  - Happy with his little teapot
+  - Super tasty rendang
+  - Another beautiful sunset
+  - Enjoying the sunset
+  - My tasty tepache
+sourceLang: nl
+sourceHash: 6c7811b11db9a666
+translatedBy: editorial translation
+---
+We've arrived in Kuta, Lombok! Our friends Erna and Maud were sleeping at the Pipes hostel, and Niels and I went to a hotel because there were no private rooms available at Pipes. Our hotel consisted of five small apartments with a swimming pool in the middle, which made for a really cosy atmosphere. We could easily spend a week here! Since we wanted to go surfing in the week ahead, we headed into the centre after a short chill session at the hotel to buy two rash guards and zinc sunscreen. After that we had arranged to have dinner with Maud and Erna again. They had brought along another girl from the hostel, so the five of us went for food at an Italian restaurant. We sorted out a surf lesson for the next day and went to bed on time so that we'd be nice and fit.
+
+So the next day we went surfing! Niels has done a week-long surf camp before, but I had never done it, so we had booked a beginners' group. We were ready with our friends at 10 in the morning. We got a short theory lesson and were then allowed to hop on the boat that took us to the surf spot. There was one instructor for every two people, who helped us catch the waves. To my own surprise it went super well: I stood up on my very first try and rode the whole wave! It went super well for Niels too, and he was even practising 180s a bit already. The stupid thing about riding the whole wave is that you also have to paddle all the way back again. So after two hours of surfing we were exhausted and were taken back to the surf school. We all enjoyed it so much that we booked another lesson for the next day, and according to our instructor we could all go on a hardboard!
+
+We had lunch together, during which we found out that we had got pretty badly burned again from surfing. Our entire backside was as red as a lobster, so afterwards we went to chill in the air conditioning at the hotel. In the evening we ate with everyone again at a warung. We had delicious Indonesian food there and got a text from the surf instructor saying: "Have fun tonight and see you tomorrow!", to which we sent back a nice selfie with everyone.
+
+The next day we went surfing again. We had already asked whether the surf school also had leggings to protect our burned legs. They did! But once we got to the surf school, those of course turned out to be leggings for Indonesian people, so on me they only came down to my knees. Oh well, at least half was protected. It also hadn't occurred to them that Niels wanted leggings. They had to dig those up from somewhere, and then Niels was well protected from the sun too. So this day we were all allowed on a hardboard, but that really is quite a bit harder than a softboard. I stuck to the slightly smaller waves and definitely managed to stand up a few times, but I definitely swallowed some water too. At some point Niels had enough confidence to take on a few bigger waves! The drone was even following him, and then you know you're doing well! Unfortunately, we still had sore muscles from the day before during this session, and it was sooo tough to paddle all the way back sometimes. But once you were standing on your board again, it was all worth it!
+
+After the surf lesson we recovered at the hotel again, and in the evening it was time for the surf & skate party. We got two new long sleeves there, watched the skaters and the fireworks, and I (unfortunately) tripped again, which meant I had to pay a visit to the first aid post. As you can see in the photo, I could luckily still laugh about it, but that was probably the alcohol. One thing was certain: Niels told me I had to throw these flip-flops away and get new ones, because I just kept tripping.
+
+The next morning Niels and I wanted to go to a massage salon to have our backs loosened up, but there was a power cut in Kuta. We could choose to have a massage without air conditioning. Since we were already soaked in sweat, we turned it down, because that didn't feel very clean, also not towards the masseurs. So we drove on to a beach bar, where we chilled and enjoyed a tasty coconut. After the beach bar we went home to get ready for a movie night at the Jungle Bar. We both fancied a drink, so we asked the hotel what the best way was to arrange a taxi. Since it was only a two-minute ride by scooter (but a twenty-minute walk, so we'd rather not), the hotel manager took us to the bar on his scooter one by one. That just goes to show how good the service at this hotel was! When we got to the bar, it turned out the projector was broken, so sadly we couldn't watch a film. Instead we got a tasty smash burger and then went to a bar called 'The Local'. There was a live band playing that was doing really well, so we had a good party there. At 1 in the morning we went home, and Niels and I decided to walk. On the way we ran into a gang of dogs that didn't really want to let us pass. After a bit of walking back and forth, which by then had turned into a tactical game, we could finally get past and go home.
+
+On Friday we nursed our hangovers with Maud by our pool. Together we planned our last dives in Kuta, as we would all be leaving Indonesia two or three days later. After that we could finally have our massage, and it was wonderful again. As two rosy, sleepy people we went for dinner with Maud at an Indonesian restaurant in the evening. I had picked this restaurant because I saw they had lapis legit (spekkoek, a spiced layer cake) on the menu. Of course I still had to eat that before we left Indonesia! Here too we had super tasty rendang with yellow rice.
+
+So on Saturday we went diving together one more time. We did two dives around Pink Beach on Lombok. During the first dive we saw five octopuses, and really big ones too! During the second dive we saw a flounder and a pipefish. There was also an Austrian guy with us. He had apparently got a much better deal, because he had booked three dives for the same money and we only got two. So after our second dive we had to wait until he was done with his third. That was a bit of a bummer, but it did mean everyone could have a quick power nap on the boat. Our dive guide also really had a heart for the sea animals. During our dives he picked up every fishing line he came across, and when the Austrian went diving, he went back under water as well to clean up rubbish! He told us that he had helped animals that were stuck in rubbish left by people several times. He had also once seen a dead turtle that had got tangled in fishing lines, and that's why he always takes as much rubbish with him as possible. After diving we went to a beautiful spot for the sunset, the three of us called our dear friend Anna because it was her birthday, and then we went to a Mexican restaurant where we had delicious nachos and tacos. We ended the evening at a cookie shop, after which we had to say goodbye to Maud. She was flying back to Bali the next day and then home. Such a shame, but what a great time we had together!
+
+On Sunday, our last full day in Kuta, Niels and I went scootering around a bit. We wanted to ride along the coast and then work out for ourselves which beach bar we wanted to sit at. We started at a viewpoint, where we already had to pay 10k twice to be allowed to ride up a path. When we finally got to the top, Niels ordered a coconut for 60k (sick scam) and another woman came and stood next to us looking sad because we hadn't bought anything from her. So this wasn't quite the vibe, and we moved on again. We found out that at pretty much every path there was a guy you had to pay 10k to be allowed to ride down it, supposedly for the 'parking costs'. But if you said you didn't want to park, you still had to pay. We found this really annoying, so we decided to go back home and scooter into the mountains at the end of the afternoon instead. That was a lot more relaxed! We started at a restaurant, where we had a nice drink with a gorgeous view. Niels went for the homemade cola and I had a tepache. Then we carried on to a viewpoint for the sunset. Sadly it wasn't really a good day for the sunset, but it was still super beautiful. We ended the day at a steakhouse, where we had delicious steak.
+
+After that we went back to the hotel and packed our things, because the next day, so today, we're flying to Kuala Lumpur. We're staying there for two nights before flying on to Thailand to continue our adventure there!
