@@ -45,7 +45,7 @@ gallery:
     caption: Genieten van de zonsondergang
   - image: cf:ae5034bb-eb74-4f5b-ff67-3f34e8cb5b00@2880x3840
     caption: Mijn lekkere tepache
-draft: true
+draft: false
 ---
 We zijn aangekomen in Kuta, Lombok! Onze vrienden Erna en Maud sliepen in het hostel Pipes en Niels en ik zijn naar een hotel gegaan, omdat er geen privékamers beschikbaar waren in Pipes. Ons hotel bestond uit vijf kleine hotelappartementjes met een zwembad in het midden, wat zorgde voor een erg knusse sfeer. Hier kunnen we wel een weekje vertoeven! Aangezien we de aankomende week wilden gaan surfen, zijn we na een korte chillsessie in het hotel naar het centrum gegaan om twee rashguards en zinkzonnebrand te kopen. Daarna hadden we weer met Maud en Erna afgesproken om samen te eten. Zij hadden nog een meid uit het hostel meegenomen en zo gingen we met z’n vijven wat eten bij een Italiaans restaurant. We regelden een surfles voor de dag erna en gingen maar op tijd slapen, zodat we goed fit waren.
 
