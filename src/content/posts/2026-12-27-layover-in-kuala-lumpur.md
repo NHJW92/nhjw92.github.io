@@ -8,6 +8,25 @@ lat: 3.139
 lng: 101.6869
 travel: flight
 draft: true
+gallery:
+  - image: cf:162bf3c7-1276-42aa-3cd9-84326825f300@2880x3840
+    caption: Gekke blauwe man
+  - image: cf:1b654f75-e0bc-4988-79af-391d630db500@2880x3840
+    caption: Uitzicht vanaf hotel
+  - image: cf:3216e1a9-b537-4a24-85b6-54e720ec4500@2880x3840
+    caption: De petronas towers bij nacht
+  - image: cf:f95ce5ee-6b18-4605-c3c6-553858313300@2880x3840
+    caption: En nog eens
+  - image: cf:555f32ad-3a45-4f42-4fcb-cf82e1695a00@3840x2880
+    caption: En nog een keertje
+  - image: cf:9d0ac9f2-e5d4-473c-5661-a5999f5b4600@3840x2880
+    caption: Een na hoogste gebouw ter wereld
+  - image: cf:ea5090d1-1d2b-4d0e-1647-55625002e600@2880x3840
+    caption: Batu caves
+  - image: cf:0eeebb08-4410-4734-f844-b6918c58cf00@2880x3840
+    caption: Batu caves binnenkant
+  - image: cf:c0129d12-fcd1-4353-4b83-3a76b975c100@1080x1920
+    caption: Eerste- en laatste keer durian eten
 ---
 After more than a month of traveling indonesia, and experiencing more and more of the rainy season, we decided we wanted a change of scenery which would start in northern thailaind being chiang mai. Thailand has one of its high seasons during december through february and with good reason. The weather is just perfect with 18-20 degrees in the night and 30 by day and its dry season for thailand. But to get there we would have to have at least one night in Kuala Lumpur and because we have never been there we decided to add an extra night to explore the city a bit before heading to thailand.
 
