@@ -21,7 +21,7 @@ captions:
   - Enjoying the sunset
   - My tasty tepache
 sourceLang: nl
-sourceHash: 6c7811b11db9a666
+sourceHash: 233359dcfdc82d54
 translatedBy: editorial translation
 ---
 We've arrived in Kuta, Lombok! Our friends Erna and Maud were sleeping at the Pipes hostel, and Niels and I went to a hotel because there were no private rooms available at Pipes. Our hotel consisted of five small apartments with a swimming pool in the middle, which made for a really cosy atmosphere. We could easily spend a week here! Since we wanted to go surfing in the week ahead, we headed into the centre after a short chill session at the hotel to buy two rash guards and zinc sunscreen. After that we had arranged to have dinner with Maud and Erna again. They had brought along another girl from the hostel, so the five of us went for food at an Italian restaurant. We sorted out a surf lesson for the next day and went to bed on time so that we'd be nice and fit.
@@ -42,4 +42,4 @@ So on Saturday we went diving together one more time. We did two dives around Pi
 
 On Sunday, our last full day in Kuta, Niels and I went scootering around a bit. We wanted to ride along the coast and then work out for ourselves which beach bar we wanted to sit at. We started at a viewpoint, where we already had to pay 10k twice to be allowed to ride up a path. When we finally got to the top, Niels ordered a coconut for 60k (sick scam) and another woman came and stood next to us looking sad because we hadn't bought anything from her. So this wasn't quite the vibe, and we moved on again. We found out that at pretty much every path there was a guy you had to pay 10k to be allowed to ride down it, supposedly for the 'parking costs'. But if you said you didn't want to park, you still had to pay. We found this really annoying, so we decided to go back home and scooter into the mountains at the end of the afternoon instead. That was a lot more relaxed! We started at a restaurant, where we had a nice drink with a gorgeous view. Niels went for the homemade cola and I had a tepache. Then we carried on to a viewpoint for the sunset. Sadly it wasn't really a good day for the sunset, but it was still super beautiful. We ended the day at a steakhouse, where we had delicious steak.
 
-After that we went back to the hotel and packed our things, because the next day, so today, we're flying to Kuala Lumpur. We're staying there for two nights before flying on to Thailand to continue our adventure there!
+After that we went back to the hotel and packed our things, because the next day we're flying to Kuala Lumpur. We're staying there for two nights before flying on to Thailand to continue our adventure there!

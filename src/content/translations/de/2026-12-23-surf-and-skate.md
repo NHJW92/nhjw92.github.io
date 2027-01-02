@@ -21,7 +21,7 @@ captions:
   - Den Sonnenuntergang genießen
   - Mein leckerer Tepache
 sourceLang: nl
-sourceHash: 6c7811b11db9a666
+sourceHash: 233359dcfdc82d54
 translatedBy: editorial translation
 ---
 Wir sind in Kuta, Lombok, angekommen! Unsere Freundinnen Erna und Maud schliefen im Hostel Pipes, und Niels und ich sind in ein Hotel gegangen, weil es im Pipes keine Privatzimmer mehr gab. Unser Hotel bestand aus fünf kleinen Apartments mit einem Pool in der Mitte, was für eine richtig gemütliche Atmosphäre sorgte. Hier lässt es sich gut eine Woche aushalten! Da wir in der kommenden Woche surfen wollten, sind wir nach einer kurzen Chillsession im Hotel ins Zentrum gegangen, um zwei Rashguards und Zink-Sonnencreme zu kaufen. Danach waren wir wieder mit Maud und Erna zum Essen verabredet. Sie hatten noch ein Mädel aus dem Hostel mitgebracht, und so gingen wir zu fünft in ein italienisches Restaurant. Wir organisierten eine Surfstunde für den nächsten Tag und gingen rechtzeitig schlafen, damit wir richtig fit waren.
@@ -42,4 +42,4 @@ Am Samstag gingen wir also noch einmal zusammen tauchen. Wir machten zwei Tauchg
 
 Am Sonntag, unserem letzten vollen Tag in Kuta, sind Niels und ich ein bisschen mit dem Roller herumgefahren. Wir wollten gern an der Küste entlangfahren und uns dann selbst eine Beachbar aussuchen. Wir begannen bei einem Aussichtspunkt, wo wir schon zweimal 10k zahlen mussten, um einen Weg hochfahren zu dürfen. Als wir endlich oben waren, bestellte Niels eine Kokosnuss für 60k (kranker Scam), und eine andere Frau stellte sich traurig neben uns, weil wir nichts bei ihr gekauft hatten. Das war also nicht ganz der Vibe, und wir zogen weiter. Wir fanden heraus, dass an so ziemlich jedem Weg ein Typ stand, dem man 10k zahlen musste, um hineinfahren zu dürfen, angeblich für die „Parkkosten“. Aber wenn man sagte, dass man gar nicht parken will, musste man trotzdem zahlen. Das fanden wir ziemlich nervig, also beschlossen wir, wieder nach Hause zu fahren und am späten Nachmittag mit dem Roller in die Berge zu fahren. Das war viel entspannter! Wir begannen bei einem Restaurant, wo wir mit wunderschöner Aussicht etwas Leckeres tranken. Niels nahm die hausgemachte Cola und ich einen Tepache. Danach ging es weiter zu einem Aussichtspunkt für den Sonnenuntergang. Leider war es nicht gerade ein guter Tag für den Sonnenuntergang, aber superschön war es trotzdem. Wir beendeten den Tag in einem Steakhouse, wo wir herrliches Steak gegessen haben.
 
-Danach fuhren wir zurück ins Hotel und packten unsere Sachen, denn am nächsten Tag, also heute, fliegen wir nach Kuala Lumpur. Dort bleiben wir zwei Nächte, bevor wir nach Thailand weiterfliegen und unser Abenteuer dort weitergeht!
+Danach fuhren wir zurück ins Hotel und packten unsere Sachen, denn am nächsten Tag fliegen wir nach Kuala Lumpur. Dort bleiben wir zwei Nächte, bevor wir nach Thailand weiterfliegen und unser Abenteuer dort weitergeht!
